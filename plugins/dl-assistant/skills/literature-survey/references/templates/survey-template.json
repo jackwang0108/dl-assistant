@@ -17,7 +17,7 @@
   "slug": "edge-vision",
   "date": "2025-07-01",
   "purpose": "选技术方案",
-  "familiarity": "有点了解",
+  "familiarity": "基本陌生",
   "axis": "按方法",
   "scope": "有边缘设备测量的视觉分类方法，重点考察单张请求的端到端延迟。",
   "sources": ["arxiv", "openalex"],
