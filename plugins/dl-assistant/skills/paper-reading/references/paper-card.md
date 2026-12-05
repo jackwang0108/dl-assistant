@@ -81,7 +81,7 @@
 - `status` 使用 `in_progress`、`paused`、`completed`，表示本次约定范围的状态。只读摘要也可以完成快速判断。用户暂停精读时用 `paused`。
 - `coverage[]` 每项填写 `source_id`、`locations`、`depth`（`abstract` / `skim` / `detailed`）及 `limits`，只记录实际读取的位置。
 - `minimal_summary`：status=not_started/explained/skipped，content保存实际最小提要；跳过写原因，不补造已讲。最小提要不是方法详解。
-- `topics[]`：增加kind=prerequisite/paper_content，分别表示已有基础与本文内容；每项填写 `topic`、`kind`、`status`（`not_started` / `explained` / `skipped`）和 `understanding`（`not_checked` / `user_reported` / `checked`）。按实际情况补上原文位置、依赖的概念或反馈。前置知识可注明使用的独立定义、教学例子或已核查来源。用户说自己理解时可记 `user_reported`；实际核对过复述或答题后用 `checked`，并记录判断依据。跳过不等于不理解，讲过不等于已掌握。
+- `topics[]`：增加 `kind=prerequisite/paper_content`，分别表示已有基础与本文内容；每项填写 `topic`、`kind`、`status`（`not_started` / `explained` / `skipped`）和 `understanding`（`not_checked` / `user_reported` / `checked`）。按实际情况补上原文位置、依赖的概念或反馈。前置知识可注明使用的独立定义、教学例子或已核查来源。严格把握 `understanding` 口径：没有做理解检查记 `not_checked`；用户自述懂了、回答模糊半对、或依赖明显提示才答出时最多记 `user_reported`（并在 `feedback` 写明遗漏的条件）；**只有通过用户独立复述、手算、找漏洞、反方追问或跨块回查且关键条件无遗漏，才记 `checked`**，并在 `feedback` 写清具体核验依据。跳过不等于不理解，讲过不等于已掌握。
 - `open_questions[]`：问题、来源、当前解释、待办动作；尚未解决不阻止暂停。
 - `sequence_adjustments[]`：仅实际发生时记调整原因、移到哪里、需要补什么及返回位置；用户要求提前讲方法也说明，不用完整自查报告。没有调整则空数组。
 - `next_step`：下次从哪个基础概念或本文位置继续、尚缺哪些前提；完成且无后续可为 null。
