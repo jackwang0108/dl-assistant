@@ -67,6 +67,7 @@ DL Assistant 把一个科研项目划分为三阶段，每阶段对应一组 ski
 
 - [W&B](../wandb/SKILL.md) 提供可选的实验记录和查询支持。
 - [research-presentation](../research-presentation/SKILL.md) 用于制作汇报幻灯片。
+- [research-teaching](../research-teaching/SKILL.md) 用于通过苏格拉底式教学，带用户系统学习研究方向、方法专题、技术框架或数理基础。
 
 上表的操作按各 MCP v2 说明执行。TeX 和 PDF 打开后以返回的 `document_id` 继续读，Overleaf 用同一轮的 `compile_id` 查日志和产物。
 
@@ -197,7 +198,8 @@ flowchart LR
     ├── idea-find/             # idea-find：idea 文件夹（研究说明草稿 + 实验计划 + 初始论点记录）
     ├── baseline-survey/       # baseline-survey：选型报告（baseline-survey.json + report.md + facts/）
     ├── writing-paper-review/<slug>/round-N/  # 独立预审或复查，布局见下
-    └── submission-guide/<日期>-<标识>/  # 独立查规则或核材料，主入口 submission-guide.md
+    ├── submission-guide/<日期>-<标识>/  # 独立查规则或核材料，主入口 submission-guide.md
+    └── research-teaching/<日期>-<主题>/  # 配套 skill：系统学习（goal.md、progress.json、resources.md、reference.md、notes/、study-log.md）
 
 <项目>/papers/<slug>/  # 论文根，可使用本地 LaTeX 或已绑定的 Overleaf 工程
 ├── <主文件>.tex、sections/、tables/、figures/、refs.bib
