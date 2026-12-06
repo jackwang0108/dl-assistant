@@ -18,10 +18,11 @@ flowchart LR
     USER["用户提出调研方向"] --> LS["literature-survey"]
     LS -.->|领域分类与待验证的开放问题| IF[idea-find]
     LS -.->|阅读清单与逐篇导读| PR
+    LS -.->|调研报告、reading-list.md 与待学主题| RT[research-teaching]
     LS -.->|具体仓库选型需求| BS[baseline-survey]
 ```
 
-全局关系和跨机器交接见 `dl-assistant`。报告可供写作参考，正式引用前核对原文、版本和论点。后续任务由用户选择。
+全局关系和跨机器交接见 `dl-assistant`。本 skill 负责交付可查证的综述报告与阅读清单；若调研完成后用户觉得信息量较大、希望把报告与阅读清单中的内容真正从不懂学到懂，可直接转交配套 skill `research-teaching` 做苏格拉底摸底与追问内化。报告可供写作参考，正式引用前核对原文、版本和论点。后续任务由用户选择。
 
 ## 产出与保存
 
@@ -77,7 +78,8 @@ flowchart TD
 | [来源选择](references/source-strategy.md)、[检索策略](references/search-strategy.md)、[HF 补充检索](references/hf-papers.md) | 设计查询、选择来源和补查 |
 | [调研方案模板](references/templates/spec-template.md)、[检索结果模板](references/templates/search-template.md) | 保存批准的计划与各查询批次，按运行步骤补齐 v2 记录 |
 | [分类与分析分工](references/organizing-axis.md)、[详细阅读笔记模板](references/templates/notes-template.md) | 初分类、明确详细阅读范围并核查原文 |
-| [报告模板](references/templates/report-template.md)、[结构化结果模板](references/templates/survey-template.json)、[阅读清单模板](references/templates/reading-list-template.md) | 编写和核对交付物 |
+| [报告写作指导](references/report-guide.md)、[阅读清单设计指导](references/reading-list-guide.md) | 撰写 `report.md` 与 `reading-list.md` 前先读：可读性红线、章节写法、主线瘦身与导读质量要求 |
+| [报告模板](references/templates/report-template.md)、[结构化结果模板](references/templates/survey-template.json)、[阅读清单模板](references/templates/reading-list-template.md)、[覆盖记录模板](references/templates/coverage-review-template.md) | 落笔与完稿检查：可复制骨架、完整示例与交付自检清单 |
 
 ## 调研原则
 
@@ -93,10 +95,10 @@ flowchart TD
 
 分别记录发现论文、读过摘要和核查过正文或图表。跨论文比较注明模型、数据、指标等条件及来源位置。把「未执行」「来源失败」「查过但未命中」分开。补查结束时交代实际范围与剩余缺口，开放问题保留原文依据或明确归纳和推测。会话语言和符号遵循 `dl-assistant` 的「所有技能共用的规则」。
 
-### 4. 综述的讲解主线
+### 4. 综述的讲解主线与可读性红线
 
-每章围绕明确的问题组织文献，先解释困难和共同思路，再用代表论文说明机制、设计差异、发展关系及适用边界。用连续段落综合多篇工作，交代段落和章节之间的逻辑联系，表格用于归纳已解释的内容。正文按读者理解所需的顺序展开，实际历史承接另以原文证据核实。具体写法和完整示例见报告模板。
+每章围绕明确的问题组织文献，先解释困难和共同思路，再用精选的 **2–4 篇代表论文**独立成段讲透机制、输入输出流程、设计差异与适用边界；其余用于范围覆盖的同类/摘要级工作收进节末归档小表，不插在正文段落里打断主线。**严禁用 `→` 或分号把 3 篇以上论文压成几百字电报砖墙，严禁以表代讲，严禁一句话塞满出处括号打碎阅读流**（出处、页码与批次定位统一下沉到脚注或证据表）。开头背景选定的具体场景必须在后续技术章持续复用，关键缩写和指标首次出现即用大白话交代含义与高低方向，复杂结构先给简洁全景/流向图。具体写法和完稿自查见报告模板。
 
 ### 5. 阅读清单服务于逐步入门
 
-先设计读者从基本认识、基本方法走向主要路线、方法发展与近期问题的学习进程，再选择各阶段的文献。按领域和已有材料调整阶段，每一步说明已有认识、将学什么、为什么此时读及读到哪里即可。提供可直接跟随的主线，将补充与兴趣分支放在延伸阅读中。按知识依赖安排读序，区分教学安排与有证据支持的历史承接；读者已掌握的阶段可以跳过。具体写法见阅读清单模板。
+先设计读者从基本认识、基本方法走向主要路线、方法发展与近期问题的学习进程，再精选 **6–10 篇**主线必读论文（并在开头额外标出 **3–4 篇极速建立直觉版**），避免把整个精读池塞进主线；其余精读工作放入延伸阅读。主线中**每一篇**都必须保持完整导读质量（可点击的稳定来源、大白话学习作用、读前准备、不飙未解释缩写的阅读步骤、本轮读到哪里即可、具体可检验的理解问题与核查说明），严禁写到后半段偷懒缩水或丢链接。按知识依赖安排读序，区分教学安排与有证据支持的历史承接；读完后可按需转 `paper-reading` 精读单篇，或转 `research-teaching` 基于报告与清单系统学懂。具体写法见阅读清单模板。
