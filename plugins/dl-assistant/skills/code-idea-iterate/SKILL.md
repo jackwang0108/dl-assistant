@@ -1,89 +1,110 @@
 ---
 name: code-idea-iterate
-description: 根据实际实验证据，与用户判断认识发生了什么变化，比较后续取证、修订假设、准备写作或暂停的理由。继续研究时产出下一轮研究说明和取证方案，交 code-idea-execution。
+description: 根据实际实验证据，通过细粒度切片、五段计算链路归因验证与结构性改进推动研究构想演进，或吸纳意外高价值发现、打包进入论文写作。继续实验时产出获批研究说明与取证方案交 code-idea-execution。
 ---
 
-# 根据证据决定下一步研究
+# 基于实验证据推动研究构想演进
 
-在「提出假设 → 设计实验 → 收集数据 → 分析并修订假设 → 提出下一步假设」的科研循环中，本 skill 负责根据实际证据回答：原来相信什么、实际观察到什么、因此改变了什么判断，以及下一轮最值得弄清什么。
+在「提出假设 → 设计实验 → 收集数据 → 分析并修订假设 → 提出下一步假设」的科研循环中，本 skill 不只是核对上一轮假设是否通过，而是负责**利用真实实验读数推动研究构想往更深、更准、更高价值的方向演进**。
 
-据此比较继续取证、修订假设或问题、准备写作、暂停或停止。主会话主动找证据、比较解释和提出有理由的推荐。根据用户对方向的熟悉程度补充背景，先讲到能判断，再确认会改变研究方向、范围、投入或主张的决定。共同流程见 [dl-assistant](../dl-assistant/SKILL.md#共同研究流程)。
+每轮依次回答四件事：**① 切开总平均分后，具体的失效表现或意外优势出现在哪里；② 造成该现象的根本原因是否已由证据确认——在深度学习里，任何失效绝不可能凭空产生，信号从输入 $x$ 进入模型到指标算出来，必然是在计算图的某一个精确时空坐标上开始失真的，因此找原因不靠灵感瞎猜，而靠顺着计算链路定位并验证（严禁把未验证的猜测直接当成原因去训高成本新模型）；③ 基于已确认的原因或新发现，怎样做单刀结构升级或转换主线（避免退化为盲目调参或叠加补丁）；④ 当前证据是否足以进入论文写作。** 共同研究流程见 [dl-assistant](../dl-assistant/SKILL.md#共同研究流程)。
 
 ## SKILL 交接关系
 
 ```mermaid
 flowchart LR
-    EX["code-idea-execution"] -->|"实际观察、测量质量、逐命题证据与待办"| IT["code-idea-iterate"]
-    IT -->|"已确认的同轮补证，或下一轮研究说明与取证方案"| EX
-    IT -.->|"需要重新定义起点或系统梳理新方向"| IF["idea-find"]
-    IT -->|"科学问题、主要发现、论证证据和剩余缺口"| PKG["论文准备材料与代码仓库"]
-    PKG --> WP["writing-paper"]
-    WP -.->|"核心主张、贡献或关键证据待重评"| IT
-    CPE["code-paper-experiment"] -.->|"实际结果触及核心研究问题"| IT
+    EX["code-idea-execution"] -->|"执行结论、原始读数、独立核查与未决问题"| IT["code-idea-iterate"]
+    IT -->|"低成本归因定位实验、同轮补证或新轮次研究方案"| EX
+    IT -.->|"核心路线证伪且需从新方向重新探索"| IF["idea-find"]
+    IT -->|"paper-package.md、核心证据链与代码版本"| WP["writing-paper"]
+    WP -.->|"写作期发现核心立论缺口或新结果动摇总论点"| IT
+    CPE["code-paper-experiment"] -.->|"补充实验结果触及核心研究判断"| IT
 ```
 
-首次接收部分结果、执行失败或受阻记录时，也可讨论已有证据和限制。后期返回时，核原主张、受影响段落或实验、实际新证据和剩余任务。论文实验按获批实验计划执行。
+本轮既有完整完成的结果，也可能是部分完成、中途失败或首轮探针止损记录，均从真实落盘证据出发分析。需要核查文献或离线切片复算时，主会话可自主并行调度只读子 Agent 执行。
 
 ## 产出与保存
 
-本次分析哪一轮，就在该轮的 `decisions/<决定-slug>/` 集中保存本次 iterate 的产物，例如 `v1-edge-vision/decisions/check-existing-traces/`。一轮可有多次执行和研究决定。每次新的决定用能说明目的且在本轮唯一的 slug。续做同一决定时补原记录。
+分析哪一轮证据，就在该轮的 `decisions/<决定-slug>/` 下保存本次决策产物（如 `docs/research/v1-causal-video-jepa/decisions/verify-layerwise-loss/`）。每轮可有多次决策，用语义清晰且本轮唯一的英文 slug 命名。
 
-| 产物 | 何时创建与记录内容 |
+| 产物路径 | 何时创建与记录内容 |
 | --- | --- |
-| `decisions/<决定-slug>/next-step-decision.md` | 写证据怎样改变判断、下一步建议、用户实际决定、批准范围和正式交付路径 |
-| [诊断记录](references/autopsy-template.md) `decisions/<决定-slug>/autopsy.md` | 按需记录已核材料、复算、实际观察及剩余解释 |
-| `decisions/<决定-slug>/drafts/` | 按需暂存本轮补证或下一轮的待审研究说明、取证方案 |
-| 本轮 `research-plan.md` | 同轮补证获批后保存新修订，保留原批准版本，注明对应决定及任务 |
-| `docs/research/v<N>-<slug>/` | 下一轮实验版本获确认后创建。各文件用途见下 |
-| `docs/research/paper-package.md` | 用户决定准备写作时保存。写科学问题、主要发现和证据、替代解释、适用边界、相对已有工作的新增与剩余缺口 |
-| `docs/research/research-rounds.json` | 建立下一轮后按顺序追加轮次、上一轮、实际代码起点和决定引用 |
-| `docs/research/PROJECT_CONTEXT.md` | 研究方向、长期目标或所采用基准确实变化时，按实际决定更新稳定背景和资料指针 |
-
-```text
-docs/research/v<N>-<slug>/
-├── research-spec.md               # 获确认的研究说明，写问题、假设、研究价值及预期主张
-├── research-plan.md              # 获确认的本轮取证方案，引用来源轮次的决定
-└── claims.json                    # 本轮命题快照，保留稳定 ID、历史证据及演化关系
-```
-
-准备写作、暂停或停止时按实际分支保存决定。大型证据、代码和跨机器交接按 [共用规则](../dl-assistant/SKILL.md#所有技能共用的规则)记录可取得的位置及版本。
+| `decisions/<决定-slug>/next-step-decision.md` | 必写。记录实测带来的认识变化、归因验证状态、下一步方案比较、反方追问结论、用户实际决定与批准范围 |
+| `decisions/<决定-slug>/autopsy.md` | 需要做细粒度样本切片、五段链路排查或离线复算时按 [归因排查模板](references/templates/autopsy-template.md) 保存 |
+| `decisions/<决定-slug>/drafts/` | 按需暂存尚未获用户最终批准的新方案草案 |
+| 本轮 `research-plan.md` | 批准在本轮追加低成本归因定位实验或同轮补证时，保留原批准版本并追加新修订 |
+| `docs/research/v<N>-<slug>/` | 用户批准开启新一轮结构改进或转向新主线时创建，写入获批的 `research-spec.md`、`research-plan.md` 与 `claims.json` 快照，并在 `research-rounds.json` 登记 |
+| `docs/idea-find/<目录>/research-proposal.md` | 当核心问题、方法结构或主线发生实质演进且项目存有研究提案时，备份旧稿至 `proposal-history/` 后按零上下文整节重融规则同步更新 |
+| `docs/research/paper-package.md` | 用户拍板进入论文写作时按 [论文材料包模板](references/templates/paper-package-template.md) 生成，完整对齐 `writing-paper` 需求 |
 
 ## 运行流程图
 
 ```mermaid
 flowchart TD
-    START(["开始 code-idea-iterate"]) --> S1["Step 1 恢复问题、版本和任务<br/>核对结论、台账、代码与批准范围"]
-    S1 --> S2["Step 2 核证据并向用户解释<br/>原先预期、实际观察、判断变化和仍成立的解释"]
-    S2 --> S3["Step 3 形成并比较下一步建议<br/>能减少的未知、可区分的结果和实际成本"]
-    S3 --> S4{"Step 4 与用户确定下一步"}
-    S4 -->|"需补背景或证据再判断"| S2
-    S4 -->|"继续研究或修订假设"| S5["Step 5 准备同轮补证或下一轮的获批方案"]
-    S5 --> REVIEW{"确认当前设计与投入范围"}
-    REVIEW -->|"需调整"| S5
-    REVIEW -->|"确认"| EX["保存获批任务和交接，交 code-idea-execution"]
-    S4 -->|"准备写作"| WRITE["Step 6 保存论文准备材料与剩余证据缺口"]
-    WRITE --> PKG["交 writing-paper，补充实验按获批计划推进"]
-    S4 -->|"暂停或停止"| HOLD["Step 6 保存原因、证据和可恢复条件"]
-    S4 -->|"从新起点研究"| IF["Step 6 保存本轮判断，交 idea-find"]
+    START(["接收 code-idea-execution 交回的结论与产物"])
+    subgraph S1["一、恢复现场、细粒度切片与意外发现检查"]
+        REC["核对执行完整性、测量有效性与代码版本"]
+        SLICE["构造最小差异正反样本配对<br/>按难度子集与时间步切分具体失效表现"]
+        SCAN["三类意外发现检查：<br/>困难子集反常占优／中间状态免费能力／消融反常识不掉点"]
+        REC --> SLICE --> SCAN
+    end
+    subgraph S2["二、五段计算链路排查与归因验证门禁"]
+        CHAIN["沿五段链路列候选原因：<br/>接口对齐 → 逐层信息保留 → 分支捷径遮蔽 → 梯度与坍缩 → 容量与暴露偏差"]
+        GATE{"现有日志与检查点能否离线确认唯一主因？"}
+        SURP["若发现意外好现象，执行两步真实性核验：<br/>排除数据伪影与混杂 + 对比零训练简单统计规则"]
+        CHAIN --> GATE
+        SCAN -.->|"发现疑似高价值新现象"| SURP
+    end
+    subgraph S3["三、基于已确认归因或新发现推进构想演进"]
+        UPG["路径 A：针对已确认病灶做单刀结构改进<br/>（按需定向检索跨领域同构解法 + 过四类退化警示）"]
+        PIVOT["路径 B：吸纳经核验的意外高价值发现<br/>（定为换主线或附加贡献 + 更换/补齐对应领域专门基线与标准评测）"]
+        STOP_PATH["路径 C：核心前提确凿证伪 → 切换备选构想或回 idea-find"]
+        PAPER_GATE["路径 D：核心立论闭环 → 切分必补硬缺口与写作期常规补表"]
+    end
+    subgraph S4["四、梳理递进叙事、反方追问与共同拍板"]
+        STORY["更新多轮递进论证主线（必要时整节重融更新 research-proposal.md）"]
+        PRESENT["清晰区分已确认事实、待验归因与下一步方案向用户汇报"]
+        DEVIL["高成本训练、换主线或进写作前，抛 1 道尖锐审稿人反方追问"]
+        DECIDE{"用户拍板下一步决定"}
+        STORY --> PRESENT --> DEVIL --> DECIDE
+    end
+
+    START --> REC
+    GATE -->|"已离线确认主因"| UPG
+    GATE -->|"仍有多个候选原因未分清<br/>（严禁凭猜测直接训高成本新模型）"| LOC["设计 1-3h 低成本归因定位实验"]
+    LOC --> PRESENT
+    SURP -->|"确认为真且优于简单统计基线"| PIVOT
+    SURP -->|"实为数据伪影或平凡现象"| CHAIN
+    UPG --> STORY
+    PIVOT --> STORY
+    STOP_PATH --> PRESENT
+    PAPER_GATE --> STORY
+
+    DECIDE -->|"需补离线切片或背景"| SLICE
+    DECIDE -->|"批准归因定位实验、同轮补证或新轮次方案"| HAND_EX(["整理获批方案交 code-idea-execution"])
+    DECIDE -->|"批准进入论文写作"| HAND_WP(["生成 paper-package.md 交 writing-paper"])
+    DECIDE -->|"返回重新探索方向或暂停"| HAND_IF(["保存实测认知与边界，交 idea-find 或暂停"])
 ```
 
 ## 参考资料列表
 
 | 参考资料 | 什么时候读 |
 | --- | --- |
-| [运行手册](references/workflow.md) | 开始或续做时，按六步复核证据、比较下一步并交接 |
-| [会话恢复说明](../dl-assistant/references/session-recovery.md) | 核当前版本、实际任务和运行状态时 |
-| [上轮结论结构](../code-idea-execution/references/execution-conclusion-template.md) | 回查实际观察、测量质量、证据判断和未完成事项时 |
-| [研究讨论](references/research-dialogue.md) | 给用户讲实际结果和下一步建议时 |
-| [证据复核与原因调查指引](references/autopsy-guide.md)、[调查记录模板](references/autopsy-template.md) | 复核异常、比较解释、判断是否需要断点诊断，以及记录诊断怎样影响下一步时 |
-| [研究说明](../dl-assistant/references/spec-template.md)、[取证方案](../dl-assistant/references/plan-template.md) | 在运行手册 Step 5 写下一轮交接材料时 |
-| [研究决定记录模板](references/next-step-decision-template.md) | 起草下一步建议并记录用户决定、批准范围和停止点时 |
-| [论点记录](../dl-assistant/references/claims-template.json) | 修订论点和保留证据历史时 |
-| [W&B 共同记录](../wandb/references/experiment-records.md) | 使用 W&B 查证运行、同步与实际数据范围时 |
+| [运行手册](references/workflow.md) | 开始或续做时必读。定义五阶段完整操作、确认点与连贯演进案例 |
+| [实验异常切片与根本原因排查指南](references/causal-autopsy.md) | 阶段一至二必读。详解最小差异正反样本配对、五段计算链路排查法、反事实微干预与归因验证门禁 |
+| [构想演进与意外发现吸纳指南](references/idea-evolution.md) | 阶段三至四必读。详解结构性改进方法、四类低价值退化警示、意外发现核验与基线切换、递进叙事及进写作标准 |
+| [研究证据讨论与反方追问规范](references/research-dialogue.md) | 向用户汇报本轮发现、区分已确认归因与待验猜测、执行关键节点反方追问时使用 |
+| [归因排查记录模板](references/templates/autopsy-template.md) | 保存样本切片、五段链路逐项核验与归因结论（`autopsy.md`）时使用 |
+| [下一步研究决定模板](references/templates/next-step-decision-template.md) | 起草并锁定用户确认的下一步行动、批准范围与停止点（`next-step-decision.md`）时使用 |
+| [论文材料交接包模板](references/templates/paper-package-template.md) | 用户决定进入论文写作，生成 `docs/research/paper-package.md` 交 `writing-paper` 时使用 |
+| [研究说明模板](../dl-assistant/references/spec-template.md)、[取证方案模板](../dl-assistant/references/plan-template.md)、[论点记录模板](../dl-assistant/references/claims-template.json) | 阶段五编写新一轮或同轮补证的正式交接文件时使用 |
+| [会话恢复](../dl-assistant/references/session-recovery.md)、[研究轮次登记](../dl-assistant/references/research-rounds.md)、[W&B 共同记录](../wandb/references/experiment-records.md) | 恢复仓库与轮次现场、登记新轮次或核对 W&B 数据时使用 |
+| [论文检索](../paper-search/SKILL.md)、[论文源码](../tex-mcp/SKILL.md)、[论文 PDF](../pdf-mcp/SKILL.md) | 针对实验中新暴露的具体病灶或意外现象定向检索跨领域文献并核对正文时使用 |
 
-## 研究判断与确认点
+## 核心原则
 
-1. **让证据改变判断。** 分开核实际执行、数据和测量、命题证据。阳性、反向和不确定的结果都保留实际条件。将已证实的现象、技术诊断和仍需检验的解释写清楚。
-2. **用实际数据重答实验前的问题，讨论绝不奉承、不替用户圆话。** 结果回答了什么科学问题，论文能据此提出什么新结论？说明最强替代解释、适用边界和相对最接近工作的新增。研究贡献与写作时机各有依据；在用户决定投入新一轮高成本实验或进入写作前，围绕最可能推翻当前判断的替代解释或证据缺口主动抛 1 道审稿人式反方追问（一次一问、等用户回应），确认扛得住后再落盘决定或组织论文准备材料。
-3. **比较下一步能学到什么。** 对候选行动给出证据、可区分的结果、成本和推荐理由。可复查已取得的源码、日志和数据，也可复算已有读数。需要新测量、运行或正式诊断实验时，由 execution 按明确设计取得证据。规模变化影响关键条件时，写清可用范围及代表性验证安排。
-4. **保留命题和证据的历史。** 同义命题保留 ID，含义变化另给 ID 并记录关系。复核已有证据的条件和适用范围，记录改判的出处和理由。因预算或价值暂缓时写实际决定。新增实验版本绑定批准文件、实际实现起点和用户决定。
+1. **切开总平均分看具体样本与中间动态。** 总平均分掩盖失效位置与局部突破。每轮先通过最小差异正反样本配对、难度子集切片与训练动态曲线定位具体表现，并主动检查困难子集反常优势、中间状态免费能力与消融反常识不掉点三类意外信号。
+2. **严守「表面现象 ≠ 根本原因」的归因验证门禁。** 观察到某项指标退化只是表面现象；在沿五段计算链路排除其他候选原因之前，**严禁凭主观猜测直接投入高算力训练新方法**。离线材料不足以确认唯一主因时，必须先安排 1–3 小时低成本归因定位实验把原因查实。
+3. **用结构性改进替代盲目调参与叠加补丁。** 查明根本原因（如分支间捷径依赖、梯度方向冲突、时间分辨率混叠）后，优先结合跨领域同构机制做单刀结构改造，严防落入无依据网格调参、叠加辅助损失与外挂模块、无原则缩小适用范围或在已清楚的探针上原地踏步四类退化陷阱。
+4. **意外高价值发现须经防伪核验并配齐对应领域基线。** 遇到意外好现象先排除数据伪影并与零训练简单统计规则对比；确认属实后，若决定转换研究主线或列为核心附加贡献，必须同步更换或补齐该新问题领域的专门强基线模型与标准评测集，绝不只拿原任务的无关基线做非对称比较。
+5. **诚实严谨讨论，关键投入前必做反方追问。** 向用户汇报时用 3–5 句直白总结配切片对比表，严格区分「已由证据确认的原因」与「尚待验证的猜测」，绝不奉承或替跳步归因圆话；在拍板高成本训练、转换研究主线或进入论文写作前，主动抛 1 道尖锐审稿人反方追问确认无致命盲区。
