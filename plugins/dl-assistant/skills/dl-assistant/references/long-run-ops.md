@@ -134,7 +134,7 @@ df -h <target_partition>     # 目标盘剩多少
 | **code-project-setup** | `setup-dl-<slug>` | 大数据 / 权重下载、偏长 smoke run | conda env 在不在、数据 / checkpoint 落地没、上次 Report 写到哪 | 下载断点续传（aria2c / hf-cli） |
 | **code-paper-reproduction** | `repro-<repo>-<run>` | 大 test set eval、缩规模 full 训练、short-schedule（常多并行） | 各 run 的 sentinel + log、eval / 训练双轨数字、检查点的来源与恢复记录 | 训练从 checkpoint resume；eval 分片续算 |
 | **code-idea-prepare** | `cip-<repo>-` | 分批清理/优化后的 smoke、完整性能验证（full / reduced 多 seed） | `cleanup.json` + report 任务台账、里程碑 tag（`code-pruned` / `quality-improved`）、性能验证 log | 失败回退循环（二分定位 → 回滚该批 → 重验），底线全退 `baseline-reproduced` |
-| **code-idea-execution** | `ex-<slug>-<exp>` | 几小时长训练（多 seed） | 实验目录的 train.log / EXIT_CODE、各 seed checkpoint、metrics.json + `experiments/index.json` 台账 | 从 checkpoint `--resume` 续训 |
+| **code-idea-execution** | `ex-<slug>-<exp>` | P0 校准、生死探针、归因定位微实验与多卡受控训练 | `experiments/index.json` 台账、各实验 `meta.json` 的 `attempts[]` 状态、`runs/<id>/` 下的 `.log` / `.EXIT_CODE` / `metrics.json` | 从 checkpoint `--resume` 续训或新建 `attempt` 重试 |
 | **code-paper-experiment** | `cpe-<exp_id>-` | full-scale 多 seed 训练（贵、长） | 各 exp 的 `meta.json` 状态、包级 `results.json` 增量、runs/seed-* 的 log + checkpoint | 按续跑协议：已完成不重跑、中断的按重连规则恢复、恢复不了重跑该 seed 并记 deviation |
 
 > 各 skill 在自己 SKILL 里只需声明：本 skill 的 session 前缀、长任务类型、恢复时扫什么——

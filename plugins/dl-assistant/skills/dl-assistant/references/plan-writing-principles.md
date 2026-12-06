@@ -50,10 +50,8 @@
 3. **保留原设计和修订。** 写清哪些工程调整已获授权、怎样核结果仍可比。影响假设、方法语义、数据、测量、统计或投入的变更，说明影响并按范围交审。保留原批准稿的 Git commit 或固定副本，并记变更的时间、理由、受影响任务和实际批准。当同轮新增任务时，为该任务登记明确的 slug、plan 修订及来源决定。执行记录绑定运行时使用的方案。
 4. **回到研究问题。** 结论要能回查原先相信什么、实际观察和限制是什么、还有什么未知。问题收窄后重新说明还能回答什么、相对已有工作增加什么。下一轮由 iterate 结合实测结果和用户决定。
 
-## 示例 · edge-vision 从测量核查到配置比较
+## 示例 · `v1-causal-video-jepa` 从评测校准、生死探针到归因定位微实验
 
-baseline-timing 先核同一原模型、设备和输入下有无轨迹的逐次延迟。三次请求的读数用于检查计时和采集的影响，读数都来自同一准备任务。baseline-timing 的观测表明采集会改变延迟，因此正式计时关闭轨迹，机制信息另采。baseline-timing 到已批准的准备边界即汇报，四组比较的实际配置、成本和重复方案留给 configuration-comparison 审阅。
+`p0-interface-sanity` 先在同一批遮挡运动片段上核验逐帧强基线 `V-C`（原生与 2× 时间池化组 `vc_pool2`）的轨迹误差落在正常范围（`2.1 / 2.4 px`），确认评测对齐无误后再放行双分支生死探针。`probe-motion-readout` 对称比较同帧率的 `vc_pool2`、`V-A` 与去旁路 `V-B`，`probe-flow-vs-l2-decode` 在零首帧像素泄漏条件下对比确定性解码与条件流匹配解码，到 48 小时获批边界即停并交回（见 [首次取证示例](plan-template.md#完整填写示例v1-causal-video-jepa-的-p0-校准与双分支生死探针) · [实测结论示例](../../code-idea-execution/references/execution-conclusion-template.md)）。
 
-configuration-comparison 若得到有效的配置读数，可以回答目标条件下组合是否更快。若写回量和实际算子同时变化，结果只支持配置层面的比较。下一轮若要检验 C1，先确认固定实际算子时仍能保持目标条件，再决定能否建立改变写回量的对照。[首次取证示例](plan-template.md#完整填写示例--edge-vision-的计时和轨迹核查) · [configuration-comparison 实测结论示例](../../code-idea-execution/references/execution-conclusion-template.md)
-
-同轮只补前置条件时，保持研究问题与已有命题，给新增诊断单独写获批范围及停止点。[同轮补证示例](plan-template.md#同轮补证示例--核固定算子分派)
+当末层探针确认运动丢失（`9.8 px`），但尚需排除“第 0 层 3D 卷积下采样进门即丢失位移”这一竞争解释时，不急于盲训大模型，而是在同轮追加 1.5 小时 `verify-layerwise-motion` 归因定位微任务，锁定信息确在高层管状掩码训练中逐层抹除后再开启 `v2` 受控预训练（见 [同轮补证示例](plan-template.md#同轮补证示例追加-15-小时逐层归因定位微实验verify-layerwise-motion)）。

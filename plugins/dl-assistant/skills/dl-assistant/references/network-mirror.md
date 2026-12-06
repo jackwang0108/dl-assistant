@@ -83,7 +83,7 @@ conda search --override-channels -c "$channel" "$package=$version"
 
 ## 示例 · Hub 首页可达，指定权重仍下不来
 
-以下为虚构的 `edge-vision` 权重下载场景。实际使用时从发布页取项目自己的仓库、固定版本和文件名。
+以下为虚构的 `causal-video-jepa` 权重下载场景。实际使用时从发布页取项目自己的仓库、固定版本和文件名。
 
 1. 在目标机器的 setup 环境核客户端和代理。Hub 首页有响应，实际权重下载报连接超时。用客户端检查发布页对应的模型仓库、固定 commit 和文件，dry run 能列出目标权重及预期大小。
 2. 核实际下载日志。此例中目标机器可以查文件元数据，请求跳到文件服务后连接超时。将失败记为文件传输路径问题，保留目标服务的脱敏主机名。若实际收到 401 或 403，回查登录、访问许可和链接有效期。
@@ -93,4 +93,4 @@ conda search --override-channels -c "$channel" "$package=$version"
    hf download "$repo_id" "$filename" --revision "$revision" --local-dir "$weight_dir"
    ```
 
-4. 任务结束后核文件路径、大小和发布页给出的 SHA-256，再按 `edge-vision` 的实际配置加载权重。把来源、版本、校验和加载记录写入 setup 报告。若目标机仍无可用路径，就记录 `blocked-by-network`，继续准备其他资产。有授权的替代路径可用时，取得同一文件后回到校验与加载继续。
+4. 任务结束后核文件路径、大小和发布页给出的 SHA-256，再按 `causal-video-jepa` 的实际配置加载权重。把来源、版本、校验和加载记录写入 setup 报告。若目标机仍无可用路径，就记录 `blocked-by-network`，继续准备其他资产。有授权的替代路径可用时，取得同一文件后回到校验与加载继续。

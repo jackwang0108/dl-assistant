@@ -18,7 +18,7 @@ flowchart LR
     BS -.->|"适用条件与选型依据，随前置记录交接"| EX["code-idea-execution"]
 ```
 
-直接复现可从目标论文、实现和设置开始。选型依据来自静态可读材料和用户提供的已有结果。环境与资产实测交给 `code-project-setup`，复现结论由 `code-paper-reproduction` 在实际条件下确认。全局链路见 [dl-assistant](../dl-assistant/SKILL.md#全局-skill-流向图skill-间顺序依赖)。
+直接复现可从目标论文、实现和设置开始。选型依据来自静态可读材料和用户提供的已有结果。环境与资产实测交给 `code-project-setup`，复现结论由 `code-paper-reproduction` 在实际条件下确认。全局链路见 [dl-assistant](../dl-assistant/SKILL.md#全局-skill-流向图)。
 
 ## 产出与保存
 

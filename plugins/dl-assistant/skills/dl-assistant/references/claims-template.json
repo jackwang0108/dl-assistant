@@ -68,15 +68,15 @@
       "evidence_strength": "strong / medium / weak / none，描述对当前命题的证据强度。论文中的呈现根据证据在科学论证里的作用决定。",
       "evidence": "每条证据记录 exp_id、实际 run_ids、原始 path、comparison 和 conditions。新增证据的项目内 path 从项目根解析，引用已有轮次相对路径时注明它所属的轮次，使证据继承后仍能回查原产物。数值结果写 metric、value 与 unit，定性观察写实际行为或推导依据。comparison 写明实际对照、已核条件和失配。无对照的观察注明适用范围。role 用 supports、contradicts、mixed 或 limits，说明对当前命题的作用。",
       "evidence_quality": "data_validity 可用 unassessed、valid、limited、invalid，说明当前使用的证据在所查数据和测量范围内能用到哪里。issues 写实际缺项或偏差。不同对照是否可比，在相关证据的 comparison 和 conditions 写清所用组及条件。",
-      "lineage": "derived_from=拆分自哪个 claim（如 C2a derived_from C2）；emerged_from=从哪冒出来（exp-configuration-comparison / reviewer-2-Q3 / 对应研究决定）；superseded_by=被哪个新 claim 取代",
+      "lineage": "derived_from=拆分自哪个 claim（如 C2a derived_from C2）；emerged_from=从哪冒出来（exp-dual-scale-pretrain / reviewer-2-Q3 / 对应研究决定）；superseded_by=被哪个新 claim 取代",
       "inference_limits": "写当前证据能支持的范围、无法区分的替代解释和待补对照。可引用实验记录或独立核查的具体位置。"
     },
     "证伪示例": "{ id: C3, status: refuted, evidence_assessment: contradicted, evidence_assessment_source: docs/research/<轮次>/decisions/<决定-slug>/next-step-decision.md, is_innovation: false, method_tag: \"\", lineage: { superseded_by: [C3a] }, notes: \"v4 验收写 contradicted（status 保持 active），iterate 分析确认机制前提不成立后才标为 refuted，v5 拆成 C3a\" }",
     "拆分示例": "使用新 ID 并记录与旧论点的关系：{ id: C3a, statement: \"C3 的细化……\", status: active, evidence_assessment: pending, lineage: { derived_from: C3 } }",
     "method 迭代示例": "C1 命题不变时保留 ID，新实现记录 method_tag、对应对照及本轮证据判断。即使新实现获得 supported，也单独复核相对已有工作的新增及其科学意义。",
-    "edge_vision_examples": {
-      "说明": "以下为 baseline-timing 和 configuration-comparison 后的子论点节选。同轮获批补做固定分派诊断时，继续使用 C1 和已有证据。仅核可测性或分派前提时，在对应实验报告和结论里记录诊断结果，相关条件可写入 inference_limits。",
-      "baseline-timing 完成后": {
+    "causal_video_jepa_examples": {
+      "说明": "以下为 v1-causal-video-jepa 在 P0 校准完成与双分支生死探针核查后的子论点节选。",
+      "P0 校准完成后": {
         "id": "C1",
         "evidence_assessment": "pending",
         "evidence_quality": {
@@ -85,38 +85,36 @@
         },
         "evidence": [],
         "inference_limits": [
-          "baseline-timing 已核计时和轨迹可测性，固定算子、改变写回量的正式对照仍待运行。"
+          "p0-interface-sanity 已核强基线 vc_pool2 轨迹误差与帧对齐正常，C1 的正式同帧率四组轨迹探针仍待运行。"
         ]
       },
-      "configuration-comparison 只有配置收益": {
+      "probe-batch-01 独立核查完成后": {
         "id": "C1",
-        "evidence_assessment": "insufficient_evidence",
-        "evidence_assessment_source": "docs/research/v1-edge-vision/executions/configuration-comparison/execution-result-review.md",
-        "notes": "独立核查限于本批的配置比较及 C1。固定分派诊断只核隔离前提，正式比较仍待取证。",
+        "evidence_assessment": "supported",
+        "evidence_assessment_source": "docs/research/v1-causal-video-jepa/executions/probe-batch-01/execution-result-review.md",
+        "notes": "经独立核查确认排除 2x 时间步降采样混杂后，8 帧管状掩码模型遮挡轨迹误差仍高近 4 倍；同轮追加 verify-layerwise-motion 进一步排除前端 3D 卷积下采样嫌疑。",
+        "evidence_strength": "strong",
         "evidence_quality": {
           "data_validity": "valid",
-          "issues": [
-            "延迟测量有效，组合配置与基线之间实际算子和写回量同时变化，缺固定算子的隔离对照。"
-          ]
+          "issues": []
         },
         "evidence": [
           {
-            "exp_id": "exp-configuration-comparison",
+            "exp_id": "exp-probe-motion-readout",
             "run_ids": [
-              "baseline-01",
-              "combined-01"
+              "attempt-01"
             ],
-            "path": "docs/research/v1-edge-vision/experiments/exp-configuration-comparison/analysis/latency-comparison.json",
-            "metric": "单张请求端到端延迟差（组合减基线）",
-            "value": -1.8,
-            "unit": "ms",
-            "comparison": "原版 12.6 ms，组合 10.8 ms。相同口径用于比较配置；算子实现和写回量均变化。",
-            "conditions": "同一目标设备、输入、批大小、预热及同步计时条件；正式计时均关闭轨迹采集。",
-            "role": "limits"
+            "path": "docs/research/v1-causal-video-jepa/experiments/exp-probe-motion-readout/runs/attempt-01/metrics.json",
+            "metric": "test_occ_split 点轨迹终点误差 EPE",
+            "value": 9.8,
+            "unit": "px",
+            "comparison": "同帧率 2x 池化强基线 vc_pool2 为 2.4 px，V-A 为 9.8 px，去旁路 V-B 为 9.4 px。",
+            "conditions": "500 段独立遮挡运动测试集，冻结主干，4.2M 读出头各自在 val_split 独立 3 档学习率选优。",
+            "role": "supports"
           }
         ],
         "inference_limits": [
-          "观察支持该条件下的配置收益。C1 仍需固定实际算子实现、只改变写回量的对照。"
+          "证实所测现成 8 帧管状掩码检查点丢失运动相位；单步因果潜增量能否恢复需在 v2 同数据同算力预训练中直接确认。"
         ]
       }
     }

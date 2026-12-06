@@ -5,22 +5,22 @@
     "字段": "id 是轮次目录的名称。purpose 是本轮用途的一句话说明。directory 和 approval_ref 使用项目根相对路径，approval_ref 可以指定决定 ID。首轮 previous_round 为 null。start_commit 记录本轮实际代码起点。handoff_commit 与 handoff_tag 在整轮收尾时按实际填写，无值留 null。",
     "示例": [
       {
-        "id": "v1-edge-vision",
-        "purpose": "核计时和轨迹条件，比较裁剪与融合的配置收益",
-        "directory": "docs/research/v1-edge-vision",
+        "id": "v1-causal-video-jepa",
+        "purpose": "执行 48h 双分支生死探针与逐层归因定位，验证管状掩码是否在高层抹除帧间运动相位",
+        "directory": "docs/research/v1-causal-video-jepa",
         "previous_round": null,
-        "start_commit": "c91b7e4",
-        "approval_ref": "docs/idea-find/2026-11-24-edge-vision/spec.json#approve-baseline-timing",
-        "handoff_commit": "8d34a2f",
-        "handoff_tag": "research-round/v1-edge-vision"
+        "start_commit": "4a91c20",
+        "approval_ref": "docs/idea-find/2026-12-06-video-shared-latent/spec.json#approve-48h-killer-probe",
+        "handoff_commit": "9f03e1b",
+        "handoff_tag": "research-round/v1-causal-video-jepa"
       },
       {
-        "id": "v2-edge-vision",
-        "purpose": "核目标输入下能否固定实际算子分派",
-        "directory": "docs/research/v2-edge-vision",
-        "previous_round": "v1-edge-vision",
-        "start_commit": "8d34a2f",
-        "approval_ref": "docs/research/v1-edge-vision/decisions/approve-fixed-dispatch-check/next-step-decision.md",
+        "id": "v2-causal-video-jepa",
+        "purpose": "固定视频子集与因果主干，受控预训练验证慢内容加单步因果帧间潜增量",
+        "directory": "docs/research/v2-causal-video-jepa",
+        "previous_round": "v1-causal-video-jepa",
+        "start_commit": "9f03e1b",
+        "approval_ref": "docs/research/v1-causal-video-jepa/decisions/approve-dual-scale-v2/next-step-decision.md",
         "handoff_commit": null,
         "handoff_tag": null
       }
