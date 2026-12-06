@@ -156,9 +156,9 @@ class ArtifactCheckTests(unittest.TestCase):
             self.exp = self.root / row['experiment_id']
             self.exp.mkdir()
             if row['status'] == 'completed':
-                meta = template['_notes']['edge_vision_baseline_timing_完整示例']['meta']
+                meta = template['_notes']['causal_video_jepa_probe_完整示例']['meta']
             else:
-                attempt = dict(template['_notes']['重试记录片段']['attempts'][0], command='python parse.py')
+                attempt = dict(template['_notes']['重试记录片段']['attempts'][0], command='python check_ckpt.py')
                 meta = dict(template, **{k: row[k] for k in (
                     'experiment_id', 'plan_task_id', 'type', 'design_mode', 'status',
                     'purpose', 'data_validity', 'inference_status', 'status_reason',
@@ -182,11 +182,14 @@ class ArtifactCheckTests(unittest.TestCase):
                 config.parent.mkdir(parents=True, exist_ok=True)
                 config.write_text('fixture: true\n', encoding='utf-8')
             for attempt in meta['attempts']:
-                run_meta = self.exp / attempt['meta_path']
-                run_meta.parent.mkdir(parents=True, exist_ok=True)
-                self.write(attempt['meta_path'], {'attempt_id': attempt['attempt_id']})
+                if attempt.get('meta_path'):
+                    run_meta = self.exp / attempt['meta_path']
+                    run_meta.parent.mkdir(parents=True, exist_ok=True)
+                    self.write(attempt['meta_path'], {'attempt_id': attempt['attempt_id']})
                 if attempt.get('exit_code_path'):
-                    (self.exp / attempt['exit_code_path']).write_text(f"{attempt['exit_code']}\n")
+                    exit_file = self.exp / attempt['exit_code_path']
+                    exit_file.parent.mkdir(parents=True, exist_ok=True)
+                    exit_file.write_text(f"{attempt['exit_code']}\n")
             (self.exp / 'report.md').write_text(meta['status_reason'], encoding='utf-8')
             self.write('meta.json', meta)
         result = self.run_check('--all', self.root)

@@ -2,7 +2,7 @@
 
 本文件说明怎样从训练或测量的实际异常出发，定位最早出现偏差的环节，选择能区分可能原因的检查，并记录排查结果及其对本轮实验的影响。
 
-在[运行手册 Step 3](workflow.md#step-3-准备实现并审阅开跑条件)的实现检查和 [Step 4](workflow.md#step-4-登记并按阶段执行)的正式运行中使用。组件基础行为见 [setup 的组件与数值检查](../../code-project-setup/references/numeric-sanity.md)，与参考结果的可比性及差距见[复现差异排查](../../code-paper-reproduction/references/trust-traps.md)。
+在 [运行手册 Step 3](workflow.md#step-3-准备实现跑通-smoke-run-并交用户审阅) 的实现检查和 [Step 4](workflow.md#step-4-登记并按阶段执行严守-p0-与探针双闸门) 的正式运行中使用。组件基础行为见 [setup 的组件与数值检查](../../code-project-setup/references/numeric-sanity.md)，与参考结果的可比性及差距见 [复现差异排查](../../code-paper-reproduction/references/trust-traps.md)。
 
 ## 1. 先保留现场，确定异常最早在哪里
 

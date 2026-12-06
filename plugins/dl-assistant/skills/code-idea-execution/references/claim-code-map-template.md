@@ -1,75 +1,89 @@
-# 论点、代码与测量映射模板
+# 论点、代码与防翻车映射模板
 
-本文件提供可复制的 `claim-code-map.md` 和完整示例，用于记录获准取证项对应的实现、对照、读数和用户审阅。调查时按[映射指引](claim-code-map-guide.md)找代码和实际证据，在[运行手册 Step 3](workflow.md#step-3-准备实现并审阅开跑条件)用映射及实际 diff 交审。
+本模板用于在 [运行手册 Step 2–3](workflow.md#step-2-核对方案落地与排查静默混杂) 编写本轮目录下的 `claim-code-map.md`，将获批任务、真实源码位置、五大静默翻车自检结果与 Smoke Run 证据压缩成一份清晰的开跑前审阅文档（排查细则见 [映射指引](claim-code-map-guide.md)）。
+
+---
 
 ## 可复制模板
 
 ````markdown
-# {研究版本} · 论点、代码与测量映射
+# {研究轮次} · 论点、代码与防翻车映射
 
-- 研究和批准 | {研究说明、取证方案、论点记录、获批版本和决定位置}
-- 代码与配置 | {真实仓库、分支、commit、实际 diff 和命令来源}
-- 范围 | {本轮要做的任务、当前实现/试跑状态、已核的继承记录}
+- **研究依据与批准** | {引用 research-spec.md、research-plan.md、claims.json 版本及 HANDOFF.md / spec.json 批准决定 ID}
+- **代码仓库与版本** | {真实仓库路径、分支、基准 commit、本次改动 commit 或 diff 文件路径}
+- **本批审阅范围** | {拟开跑任务列表、预计卡时上限与停止边界}
 
-## 共用入口和测量
+## 1. 数据与改动流向图
 
-| 路径 ID | 怎么进入及生效条件 | 实际源码位置、输入和输出 | 原始记录及已核范围 |
-| --- | --- | --- | --- |
-| {PATH-01} | {命令、配置和覆盖方式} | {commit、文件行或符号、调用和结果} | {内容、run、路径、单位与聚合，拟接入或实际核查} |
-
-## {问题／假设／子论点 ID，或准备任务 ID}
-
-- **要回答什么** | {用自己的话解释命题或未知，对齐研究说明及论点记录}
-- **代码和机制** | {引用共用路径，给当前改动与实际 diff 位置，说明输入、处理、输出和调用关系}
-- **对照与验证逻辑** | {各组真正改变什么及保持什么，读数来源和预期，什么结果能区分哪些解释}
-- **实际检查及开放前提** | {试跑、源码证据、有效范围，尚待核的条件与不符合时的解释限度}
-- **关联取证与证据** | {plan 任务、已登记实验或 run，尚未运行时写待登记/待运行}
-
-## 顺序、依赖和审阅
-
-- 运行安排 | {前置、可并行、需要先补证或重新确认的任务}
-- 用户审阅 | {实际展示的代码和配置、版本或 diff、用户答复、批准范围与待决项}
-- 开跑前核查 | {实施、对照、版本、已核条件与未解决项的证据位置及行动影响}
+```text
+{用 3–8 行纯文本流向图标出：输入数据 → 共享/分支模块（注明文件:函数）→ 对照开关 → 评测指标与 metrics.json 落盘点}
 ```
 
-## 完整填写示例 · edge-vision 的 baseline-timing 和 C1
+## 2. 逐任务与子论点映射
 
-沿用[执行手册的虚构案例](workflow.md#示例--edge-vision-的计时与轨迹)。baseline-timing 已按 approve-baseline-timing 完成。示例假定用户后来批准准备 configuration-comparison 的实现和局部试跑，正式四组测量与隔离对照尚待开跑审阅。代码位置和配置名用于展示记录方式。
+| 任务 / 命题 ID | 唯一改变的变量 | 锁死的对称共享条件 | 关键源码位置与生效验证 | 产出读数与判决边界 |
+| --- | --- | --- | --- | --- |
+| `{P0 / C1 / C2}` | {各组切换什么} | {数据、帧率、头容量、独立调参网格} | `{file.py:func}`，Smoke Run 已核分支生效 | `{metrics.json 字段}`，何种读数支持/反驳/停跑 |
+
+## 3. 五大静默翻车自检与 Smoke Run 记录
+
+| 自检项 | 核查结果与源码/试跑依据 |
+| --- | --- |
+| **1. 基线与帧率/容量对称性** | {各组头参数量、学习率网格、帧率对齐方式} |
+| **2. 零未来/目标信息泄漏** | {因果掩码、padding、参考条件隔离的验证结果} |
+| **3. dev/test 严格隔离** | {超参与层选择只看 dev，test 只评一次的代码确认} |
+| **4. 梯度活性与非退化检查** | {Smoke Run 打印的 grad_norm、特征方差与非零掩码分母} |
+| **5. 端到端落盘 Smoke Run** | {试跑命令、耗时、单卡显存峰值及已生成的试跑 metrics.json 核验} |
+
+## 4. 开跑顺序、预算与用户审阅记录
+
+- **执行顺序与硬闸门** | {先跑 P0 验尺，通过后再启动哪些任务；何时触发硬停止}
+- **用户审阅确认** | {审阅对应的 commit/diff、用户实际回复与获准启动范围}
+````
+
+---
+
+## 完整填写示例 · `v1-causal-video-jepa` 双分支生死探针
 
 ```markdown
-# v1-edge-vision · 论点、代码与测量映射
+# v1-causal-video-jepa · 论点、代码与防翻车映射
 
-- 研究和批准 | research-spec.md 的 Q2/H2，research-plan.md 的 baseline-timing/configuration-comparison，claims.json 的 C1。approve-baseline-timing 批准 baseline-timing。随后仅批准 configuration-comparison 实现与局部检查，正式开跑待确认。
-- 代码与配置 | /srv/research/edge-vision，main。baseline-timing 在 c91b7e4 取得，configuration-comparison 审阅拟用 8d34a2f，关键差异为 c91b7e4..8d34a2f。
-- 范围 | 本轮记录计时准备和 C1 的机制对照。其他命题可复用共用路径，其各自对照需单独说明。
+- **研究依据与批准** | `research-spec.md` v1（`Q1/P1`）、`research-plan.md` v1、`claims.json`（`C1/C2`），承接 `docs/idea-find/2026-12-06-video-shared-latent/HANDOFF.md` 的决定 `approve-48h-killer-probe`。
+- **代码仓库与版本** | `/srv/research/causal-video-jepa`（`main`），复现基线起点 `4a91c20`，本次探针接入提交 `9f03e1b`（改动见 `git diff 4a91c20..9f03e1b`）。
+- **本批审阅范围** | `p0-interface-sanity`（上限 4h）→ `probe-motion-readout`（20h）+ `probe-flow-vs-l2-decode`（24h），总上限 2×96GB GPU 共 48 小时。
 
-## 共用入口和测量
+## 1. 数据与改动流向图
 
-| 路径 ID | 怎么进入及生效条件 | 实际源码位置、输入和输出 | 原始记录及已核范围 |
-| --- | --- | --- | --- |
-| PATH-01 配置 | 从实验的 scripts/run.sh 进入 tools/bench_latency.py。各组的 configs/ 和 CLI 覆盖决定裁剪、融合与轨迹采集 | tools/bench_latency.py:parse_args 与 resolve_config，输出最终生效配置 | baseline-timing 与 configuration-comparison 局部检查保存生效配置。已核 8d34a2f 下四组配置能进入对应分支 |
-| PATH-02 算子选择与写回 | 从 PATH-01 进入运行时构建，按实际输入与配置决定算子。机制诊断记录实现 ID 和中间张量写回量 | runtime/dispatch.py:select_kernel 返回实际实现 ID。runtime/trace.py:collect_writeback 保存跟踪记录 | 局部试跑保存选择日志和轨迹。其他正式输入是否也选同一实现仍待核 |
-| PATH-03 计时与汇总 | 原模型和比较组使用同一设备、输入及预热。正式延迟使用关闭轨迹采集的独立运行 | tools/bench_latency.py:measure_request 核开始与结束的同步位置，analysis/summarize_latency.py:read_timings 按请求汇总毫秒读数 | baseline-timing 的原始逐次读数和计时状态在 exp-baseline-timing 的 attempt-01。正式 configuration-comparison 读数待运行 |
+```text
+验证集视频片段 x_{1:16} ──► encoders/wrapper.py:extract_frozen_z() [冻结 V-A / 去旁路 V-B / 原生与 2×池化 V-C]
+                                   │
+         ┌─────────────────────────┴──────────────────────────┐
+         ▼ (C1: probe-motion-readout)                         ▼ (C2: probe-flow-vs-l2-decode，仅喂去旁路 V-B 的 z)
+probes/track_head.py:MotionReadoutHead              decoders/head_compare.py:[L2DetHead vs ConditionalFlowHead]
+         ▼                                                    ▼
+eval/metrics_track.py ──► runs/*/metrics.json (EPE)  eval/metrics_fvd.py ──► runs/*/metrics.json (occ_fvd, flicker)
+```
 
-## Q2／baseline-timing · 测量可行性
+## 2. 逐任务与子论点映射
 
-- **要回答什么** | 目标设备能否稳定取得单张请求延迟，轨迹采集是否会影响计时。
-- **代码和机制** | 沿 PATH-01 和 PATH-03，用同一原模型和计时协议分别开关轨迹。PATH-02 检查能否实际取得实现 ID 和写回记录。
-- **对照与验证逻辑** | 在相同输入、设备、批大小、预热和计时边界下，比较有无轨迹采集时的逐次延迟及轨迹可用性。
-- **实际检查及开放前提** | approve-baseline-timing 的准备任务已做完。关闭轨迹时为 12.5、12.6、12.7 ms，开启时为 15.3、15.4、15.6 ms。该设置下采集会影响计时。正式延迟和机制轨迹拟分别采集，并核实际实现和输入能否对应。
-- **关联取证与证据** | baseline-timing，exp-baseline-timing／attempt-01。C1 的正式取证待运行。
+| 任务 / 命题 ID | 唯一改变的变量 | 锁死的对称共享条件 | 关键源码位置与生效验证 | 产出读数与判决边界 |
+| --- | --- | --- | --- | --- |
+| `p0-interface-sanity` | 核四组编码器包装接口（含 `V-C` 2× 时间池化组） | 同一批 128 段含遮挡运动片段、16 帧 224×224 | `encoders/wrapper.py:42-108`，断言输出帧长与时间戳严格对齐 | 强基线 `V-C` 轨迹 EPE 须落在正常参考范围（< 3.0 px）才放行后续探针 |
+| `C1 · probe-motion-readout` | 待测冻结高层特征来源（`V-A` vs 去旁路 `V-B` vs 2×池化 `V-C`） | 相同 2 层时空交叉注意力读出头（4.2M 参数）、各自独立搜 3 档学习率、同训 20k 步 | `probes/track_head.py:19-86`，已确认基础编码器 `requires_grad=False` | 独立测试集遮挡重现区 `epe_px`；若 `V-A/V-B` 显著劣于同帧率 `V-C` 则支持 `C1` |
+| `C2 · probe-flow-vs-l2-decode` | 解码头目标与结构（确定性 L2 头 vs 16 步潜条件流匹配头） | 固定同一份去旁路 `V-B` 高层特征缓存、解码器参数量对齐（18.5M vs 18.7M）、均不喂首帧真实像素 | `decoders/head_compare.py:31-140`，`use_ shallow_skip=False` 硬编码断言关闭 | 第 8 帧后遮挡重现区 `occ_fvd` 与边缘闪烁率；能否逼近带旁路参考值（68）决定 `C2` |
 
-## Q2／H2／C1 · 固定实际算子后的写回量对照
+## 3. 五大静默翻车自检与 Smoke Run 记录
 
-- **要回答什么** | 在实际算子实现相同的条件下，改变写回量时，端到端延迟是否出现方案预期的变化。
-- **代码和机制** | 关键 diff 在 tools/bench_latency.py:resolve_config 和 runtime/dispatch.py:select_kernel。沿 PATH-01 核对照配置，沿 PATH-02 核两组的实际算子身份和写回量，再从 PATH-03 取同口径的原始延迟。
-- **对照与验证逻辑** | 比较实际选中同一算子、写回量不同的两组，固定设备、运行时、输入、批大小、预热和同步边界。实际实现一致、写回量发生预期变化且延迟有相应变化时，才按已批准的比较规则判断 C1。若算子和写回量一起变，该观察用于比较两组配置，机制归因待补隔离对照。
-- **实际检查及开放前提** | configuration-comparison 局部试跑核了配置、分支与产物路径。正式输入的算子身份仍需逐组查，轨迹运行和计时运行也要核相同的配置与实现选择。找不到有效隔离对照时，带实际情况回审 C1 的取证范围。
-- **关联取证与证据** | configuration-comparison 四组配置测量待开跑确认。C1 的隔离对照另列任务，当前无相关正式读数。
+| 自检项 | 核查结果与源码/试跑依据 |
+| --- | --- |
+| **1. 基线与帧率/容量对称性** | 采纳 `probe-fairness-check.md` 的 `R1`：因 `V-A/V-B` 时间步降采样 2×，已在 `wrapper.py:88` 为逐帧 `V-C` 新增相邻 2 帧平均池化臂 `vc_pool2`，消除帧率混叠；两个解码头参数量差距 < 1.1%。 |
+| **2. 零未来/目标信息泄漏** | 采纳 `R2`：在 `head_compare.py:54` 彻底移除首帧真实像素输入，并在 `wrapper.py:67` 断言关闭 `V-B` 的 `local_residual_r` 分支（将浅层特征置零后输出逐位完全一致，证实零旁路泄漏）。 |
+| **3. dev/test 严格隔离** | `eval/runner.py:73` 仅在 `val_split` 上从 `{1e-4, 3e-4, 1e-3}` 选最优学习率 checkpoint，锁定后对 `test_occ_split` 只做单次前向落盘。 |
+| **4. 梯度活性与非退化检查** | Smoke Run 跑 50 步：读出头与流匹配头首步/第 50 步 `grad_norm` 分别为 `1.42 -> 0.38` 与 `2.15 -> 0.61`，冻结编码器权重校验和前后零变化，遮挡掩码归约加了 `clamp_min(1.0)` 防 `0/0`。 |
+| **5. 端到端落盘 Smoke Run** | 在单卡跑通 64 样本 × 50 步全流程（耗时 6 分钟，峰值显存 34GB），成功生成可解析的 `metrics.json` 与轨迹可视化文件。 |
 
-## 顺序、依赖和审阅
+## 4. 开跑顺序、预算与用户审阅记录
 
-- 运行安排 | baseline-timing 已完成。先用实际 diff、配置及局部试跑审阅 configuration-comparison。获准后运行正式计时与轨迹采集；C1 隔离条件满足后再开展相应对照。
-- 用户审阅 | 提议展示 c91b7e4..8d34a2f 的配置及分派改动，说明测量边界和各结果的解释范围。仅局部检查已批准。正式启动、具体投入和 C1 隔离对照待确认。
-- 开跑前核查 | 复查各组生效配置与测量入口，确认命令绑定 8d34a2f，确认审批覆盖本次组别和预算。正式采集时保存实际算子及写回证据。
+- **执行顺序与硬闸门** | 先用单卡跑 `p0-interface-sanity`（约 3.5h）；确认 `V-C` 尺子正常后，双卡并行启动 `probe-motion-readout`（卡 0，约 18h）与 `probe-flow-vs-l2-decode`（卡 1，约 21h），跑完即停交 `iterate`。
+- **用户审阅确认** | 已向用户展示 `4a91c20..9f03e1b` 关键 diff 与上述防泄漏核验，获准按 `9f03e1b` 正式启动 `probe-batch-01`。
 ```

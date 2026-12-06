@@ -1,55 +1,49 @@
 # 本轮实验结论与证据交接模板
 
-本文件说明怎样汇总本轮实际执行、有效观察和逐项命题的证据判断，并把可复查的结果、未决解释和下一步建议交给 iterate。
+本文件定义在 [运行手册 Step 6](workflow.md#step-6-更新论点与结论干净交接-code-idea-iterate) 如何将本批或本轮的执行状态、测量质量、经独立核查的子论点判断及下一步关键分叉汇总为 `execution-conclusion.md` 与 `execution-conclusion.json`，干净交给 `code-idea-iterate`。
 
-在[运行手册 Step 6](workflow.md#step-6-记录判断与边界并交接)填写本轮的 `execution-conclusion.md` 和 `execution-conclusion.json`。发生中止、受阻或部分完成时，同样保存实际结果和限制。每批交回时更新两份文件，两份均使用相同的观察、命题、实验和运行 ID。保留此前的观察及核查来源，新增批次补上本次依据。详细执行记录从实验台账和各项元记录回查，独立判断引用实际完成的核查。
+两份文件必须使用完全一致的实验 ID、观察 ID、数值与命题判断；哪怕中途受阻、失败或探针证伪止损，也如实保存已有读数与停点。
 
-## 怎样组织整轮结论
+---
 
-- **先讲本轮学到了什么。** 用实际读数或有出处的定性观察回答本轮问题，紧接着写适用条件和最重要的未知。
-- **分别说明执行、测量与证据。** 列出获批任务做到哪里、哪部分数据有效、每个已核命题的证据怎样变化。厘清计划内完成、失败、未执行与后续待审建议。
-- **把可能解释写到证据支持的范围。** 写原先要区分哪些解释、观察实际支持什么，以及还有哪条解释与观察相容。原因已有核查证据时给路径。意外或事后观察写出来源和待验证条件。
-- **让下一轮知道缺哪条证据。** 写明缺少的对照、测量或条件。若有跨规模问题，按实际报告已测规模、成对观察的方向及升档条件。未测范围标为待核。取证建议及其用途交 iterate 与用户判断。
-
-## 可复制的 execution-conclusion.md
+## 可复制的 `execution-conclusion.md`
 
 ```markdown
-# {研究版本} · 本轮实验结论
+# {研究轮次} · 本轮实验结论
 
-> **先看结果**　{实际主要观察、关键数值及条件}。{这个观察支持什么，当前还不能区分什么}。
+> **核心结论速览**　{用 2–3 句话直接报出最关键的实测对比数字与条件}。{点明支持了哪条命题、排除了哪条捷径或替代解释，以及还剩什么未知}。
 
-- 本轮范围 | {研究问题、假设及已批准的范围}
-- 本次更新 | {这次交回的批次、实验与运行；各批核查及对应单实验报告的位置}
-- 来源 | [研究说明](research-spec.md)、[取证方案](research-plan.md)、[关键代码与测量](claim-code-map.md)、[实验台账](experiments/index.json)、{独立核查记录}
+- **本轮范围与授权** | {科学问题、总假设及已获批执行的任务范围与预算消耗}
+- **本次覆盖批次** | {批次 slug、实验列表、单实验报告与独立证据核查路径}
+- **追溯入口** | [研究说明](research-spec.md)、[取证方案](research-plan.md)、[代码与防翻车映射](claim-code-map.md)、[实验台账](experiments/index.json)
 
-## 1. 原先要区分什么
+## 1. 实验前要验证的核心未知
 
-{本轮未知、先验及其来源。分别说本项目数据和外部证据。}
+{本轮开跑前相信什么、生死探针或受控对照瞄准哪个最脆弱前提。}
 
-## 2. 实际执行与有效观察
+## 2. 实际执行与有效观察对比
 
-| 观察 ID／任务 | 实际执行和测量范围 | 读数、比较条件及证据 |
+| 观察 ID / 任务 | 执行与测量质量 | 关键组别实测读数、条件与原始出处 |
 | --- | --- | --- |
-| {OBS-01／任务 ID} | {完成、失败、受阻或待审；测量有效性及其范围} | {组别、运行、读数和单位或定性依据，原始路径} |
+| `{OBS-01 / task}` | {完成/失败/受阻，数据有效性范围} | {具体对比数值、单位、样本条件及 metrics.json 路径} |
 
-{列重大偏差、失败、未执行事项和影响。意外观察按实际证据单列。}
+{简明交代失败尝试、任何计划外偏差或意外发现及其影响。}
 
-## 3. 逐命题的证据判断
+## 3. 逐子论点证据判断
 
-| 命题 | 本轮判断及来源 | 实际依据和仍未区分的解释 |
+| 子论点 | 本轮 `evidence_assessment` 与核查出处 | 实测依据、适用边界与仍未排除的解释 |
 | --- | --- | --- |
-| {子论点 ID} | {从 claims.json 引用 evidence_assessment，注明独立核查或主会话的实际范围} | {观察 ID、可比条件、限制及所缺证据} |
+| `{C1}` | `{supported / contradicted / insufficient_evidence 等}`（引自 `claims.json` 与独立核查报告） | {对应观察 ID、可比条件及结论不能外推的边界} |
 
-## 4. 交接给 iterate
+## 4. 交接给 `code-idea-iterate` 的决策抓手
 
-- 可复查材料 | {版本、实际代码和配置、模型、数据、命令、日志、原始结果及独立核查位置}
-- 待补证据 | {缺什么、补后能回答什么、当前停点和需要确认的条件}
-- 取证建议 | {建议优先核哪项及其理由，交 iterate 和用户决定}
+- **可复查资产** | {当前代码 commit、已验通的评测尺子/基线缓存、原始日志与读数位置}
+- **触发的下一步分叉** | {对照 plan 预设判决表，当前结果指向升档训练、改走捷径还是止损重锻；需用户拍板的事项与实测算力估算依据}
 ```
 
-## execution-conclusion.json 起点与字段说明
+---
 
-路径相对本轮目录。外部材料注明实际位置或起点。按实际核查填写，尚无结果时保留空值或待评估状态。
+## `execution-conclusion.json` 结构与字段说明
 
 ```json
 {
@@ -81,68 +75,59 @@
 }
 ```
 
-| 字段 | 怎样填 |
-| --- | --- |
-| `status`、`status_reason` | 描述获批任务的实际执行情况，如 `not_started`、`in_progress`、`completed`、`partial`、`blocked`、`failed` 或 `cancelled`。写明范围和停点，证据方向另按各命题记录 |
-| `experiment_counts` | 从本轮台账按实验统计，保留失败、未开始和进行中的条目。实际尝试与独立重复在元记录中回查。正在建议的新任务记入交接待办 |
-| `sources`、`review` | 引用实际版本、台账、论点和关键代码位置。核查按实际写 `not_reviewed`、`partial` 或 `completed`，注明查了哪些任务和命题。`batches` 逐批写批次 ID、状态、独立核查路径（未开展时为空）和实际范围，保留此前各批记录。`path` 只在存在一份汇总核查时指向该文件 |
-| `prior_beliefs`、`observations` | 标明原先观察或依据的来源。每条本轮观察给 ID，写问题、实验和 run ID、实际条件、读数与单位、范围和原始路径。需要额外说明时引用统计入口或推导 |
-| `measurement_quality` | 按相关任务和范围写 `data_validity`、依据和局限。保留执行失败或失配造成的证据缺口，并注明哪些结果仍可用 |
-| `evidence_updates` | 逐命题引用 [claims.json](../../dl-assistant/references/claims-template.json) 中的 `evidence_assessment` 及实际判断来源。关联观察、核查和仍待验证的解释。未独立核查时如实说明 |
-| `deviations`、`unexpected_observations` | 保存实际偏差或事后观察、关联证据和影响。已验证的原因注明依据，尚待查证的解释继续保留 |
-| `scale_risks` | 有关时记录实际配置与证据、已测条件和变化方向、未测范围及需要升档验证的触发点 |
-| `handoff` | 给待补证据、行动条件、建议和预期能回答的问题。指向可复查的配置、命令或运行。后续设计与投入由 iterate 和用户决定 |
+- `status`：填获批任务的真实执行状态（`completed` / `partial` / `failed` / `blocked` / `cancelled` / `in_progress`）；探针跑完且读数证伪某条假设时，执行状态仍是 `completed`，证伪结论记在对应子论点的 `evidence_updates`（`contradicted`）。
+- `review`：记录独立只读审阅子 Agent 的完成情况（`completed` / `partial` / `not_reviewed`）及各批次 `execution-result-review.md` 路径。
+- `observations`、`measurement_quality`、`evidence_updates`：数值与状态须同 `experiments/*/runs/*/metrics.json`、`claims.json` 严格一致。
 
-## 完整填写示例 · edge-vision
+---
 
-沿用[运行手册](workflow.md#示例--edge-vision-的计时与轨迹)和[独立证据核查](acceptance-contract.md)的虚构案例。以下是 configuration-comparison 的四组配置比较已获批并实际执行后的本轮交接。baseline-timing 已完成，备选解析器检查曾获准但失败，正式机制隔离对照待确定。
+## 完整填写示例 · `v1-causal-video-jepa`（48h 双分支生死探针收尾交接）
 
-### execution-conclusion.md
+### `execution-conclusion.md`
 
 ```markdown
-# v1-edge-vision · 本轮实验结论
+# v1-causal-video-jepa · 本轮实验结论
 
-> **先看结果**　目标设备上按同一计时口径，原版 12.6 ms，组合配置 10.8 ms，差值为 −1.8 ms。该观察说明组合配置在所测条件下更快。实际算子和写回量同时变化，现有对照无法分开解释两者对收益的影响。
+> **核心结论速览**　在 500 段遮挡与快速运动测试集上，排除 2× 帧率降采样因素后，8 帧管状掩码模型 `V-A` 与去旁路 `V-B` 的轨迹读出误差（9.8 / 9.4 px）仍比同帧率池化强基线 `vc_pool2`（2.4 px）差近 4 倍；同时在零首帧泄漏条件下，将去旁路 `V-B` 的 L2 解码头换成同容量条件流匹配头后，遮挡重现区 FVD 仍高达 195（远差于带浅层旁路的 68）。两条证据闭环坐实：**运动相位确在编码端管状掩码阶段丢失，单换流解码器的捷径走不通。**
 
-- 本轮范围 | Q2。按 approve-baseline-timing 完成 baseline-timing，后来获批并完成 configuration-comparison 的四组配置比较。另行批准的备选解析器检查未完成。机制隔离对照留到下一步讨论。
-- 来源 | [研究说明](research-spec.md)、[取证方案](research-plan.md)、[关键代码与测量](claim-code-map.md)、[实验台账](experiments/index.json)、[独立核查](executions/configuration-comparison/execution-result-review.md)。
+- **本轮范围与授权** | `Q1 / P1`。按 `approve-48h-killer-probe` 完成 `p0-interface-sanity` 与双分支生死探针，累计消耗 82.4 GPU 小时（上限 96 GPU 小时），按规停在首轮探针边界。
+- **本次覆盖批次** | `probe-batch-01`（含 `exp-p0-interface-sanity`、`exp-probe-motion-readout`、`exp-probe-flow-vs-l2-decode`，另含一次失败的社区权重加载排查 `exp-ckpt-align-check`）。
+- **追溯入口** | [研究说明](research-spec.md)、[取证方案](research-plan.md)、[代码与防翻车映射](claim-code-map.md)、[实验台账](experiments/index.json)、[独立证据核查](executions/probe-batch-01/execution-result-review.md)。
 
-## 1. 原先要区分什么
+## 1. 实验前要验证的核心未知
 
-现有文献报告组合部署收益。Q2 想解释并预测这一收益出现的条件。H2 关注中间张量写回量，H3 关注运行时选择的实际算子实现。baseline-timing 先核在目标设备能否取得同口径的延迟与轨迹，configuration-comparison 再取得配置比较的实际读数。
+课题总假设 `P1` 拟通过拆解“慢内容潜态 + 单步因果帧间潜增量”拔掉 `V-B` 的浅层像素残差拐杖。首轮先花 48 小时分清两件事：`V-B` 拔掉旁路后运动果冻化，究竟是因为 8 帧管状掩码真抹除了运动信息（`C1`），还是信息其实还在、仅仅被确定性 L2 解码头平均糊掉了（`C2`）。
 
-## 2. 实际执行与有效观察
+## 2. 实际执行与有效观察对比
 
-| 观察 ID／任务 | 实际执行和测量范围 | 读数、比较条件及证据 |
+| 观察 ID / 任务 | 执行与测量质量 | 关键组别实测读数、条件与原始出处 |
 | --- | --- | --- |
-| OBS-01／baseline-timing | exp-baseline-timing 的 attempt-01 已完成，耗时 18 分钟。数据用于核可测性 | 同一原模型和目标设备。关闭轨迹时为 12.5、12.6、12.7 ms，开启时为 15.3、15.4、15.6 ms。见 [baseline-timing 逐次读数](experiments/exp-baseline-timing/runs/attempt-01/metrics.json) |
-| OBS-02／configuration-comparison | exp-configuration-comparison 的四组配置计时完成。数据在该计时范围内有效 | baseline-01 为 12.6 ms，combined-01 为 10.8 ms，差值 −1.8 ms。正式计时均关闭轨迹，同设备、输入、批大小、预热和同步边界。见 [配置比较与轨迹](experiments/exp-configuration-comparison/analysis/latency-comparison.json) |
-| 备选解析器检查 | exp-trace-reader-smoke 的 attempt-01 执行失败，完整分组统计未生成 | [诊断日志](experiments/exp-trace-reader-smoke/runs/attempt-01/run.log) 可用于排查格式兼容性。baseline-timing 使用原工具，计时和轨迹另有证据 |
+| `OBS-01` / `p0-interface-sanity` | 完成（3.2h），验尺有效 | 强基线 `V-C` 原生与 2× 池化组 `vc_pool2` 遮挡区轨迹 EPE 为 `2.1 / 2.4 px`，见 [P0 读数](experiments/exp-p0-interface-sanity/runs/attempt-01/metrics.json) |
+| `OBS-02` / `probe-motion-readout` | 完成（17.0h），四组同帧率对称有效 | `test_occ_split` EPE：`vc_pool2` `2.4 px` vs `V-A` `9.8 px`、去旁路 `V-B` `9.4 px`，见 [轨迹探针读数](experiments/exp-probe-motion-readout/runs/attempt-01/metrics.json) |
+| `OBS-03` / `probe-flow-vs-l2-decode` | 完成（21.0h），无首帧泄漏对称有效 | 固定去旁路 `V-B` 高层特征，第 8 帧后 `occ_fvd`：L2 头 `310` vs 16 步条件流匹配头 `195`（带旁路参考 `68`），见 [解码探针读数](experiments/exp-probe-flow-vs-l2-decode/runs/attempt-01/metrics.json) |
+| `exp-ckpt-align-check`（辅助排查） | 失败（0.5h），不影响主链路 | 第三方转换版 `V-B-fp16` 因键名缺失退出，主探针统一采用官方原版 fp32 权重，失败日志留存于 [run.log](experiments/exp-ckpt-align-check/runs/attempt-01/run.log) |
 
-本轮台账三项中，baseline-timing 和 configuration-comparison 的配置比较完成，备选解析器检查失败。正式计时根据 baseline-timing 的观察与轨迹分开采集。configuration-comparison 现有轨迹显示算子实现和写回量同时改变，配置读数仍可用，机制隔离条件尚未落实。
+## 3. 逐子论点证据判断
 
-## 3. 逐命题的证据判断
-
-| 命题 | 本轮判断及来源 | 实际依据和仍未区分的解释 |
+| 子论点 | 本轮 `evidence_assessment` 与核查出处 | 实测依据、适用边界与仍未排除的解释 |
 | --- | --- | --- |
-| C1 · 实际算子固定时的写回量解释 | insufficient_evidence，[独立核查](executions/configuration-comparison/execution-result-review.md)后写回 [claims.json](claims.json) | OBS-02 的读数支持配置收益。运行时实现切换也可能解释变化，仍缺同一实际算子、不同写回量的对照 |
-| C2 · 写回量相近时的算子实现解释 | pending，C2 的独立核查仍未开展 | 尚需确认哪些组满足写回量相近且选中不同实际算子。现有观察继续供下一轮核对 |
+| `C1` · 管状掩码高层特征丢失帧间轨迹 | **`supported`**（[独立核查](executions/probe-batch-01/execution-result-review.md) → `claims.json`） | `OBS-02` 排除 2× 帧率降采样后仍差近 4 倍；跨现成模型存在预训练数据差异，因果增量能否救回待 v2 同数据同算力预训练检验 |
+| `C2` · 仅换潜条件流匹配解码头即可消除果冻化 | **`contradicted`**（[独立核查](executions/probe-batch-01/execution-result-review.md) → `claims.json`） | `OBS-03` 显示无首帧泄漏时流匹配头仍停在 FVD 195，排除了不改编码器只换轻量流解码的捷径 |
 
-## 4. 交接给 iterate
+## 4. 交接给 `code-idea-iterate` 的决策抓手
 
-- 可复查材料 | 从 [台账](experiments/index.json) 找实际运行和命令，[baseline-timing 元记录](experiments/exp-baseline-timing/meta.json)与 [configuration-comparison 元记录](experiments/exp-configuration-comparison/meta.json)记录各自版本、有效配置、模型、数据和日志。
-- 待补证据 | C1 需要固定实际算子、改变写回量的对照。C2 需要核满足写回量相近、实际算子不同的条件。正式机制试验的比较组、测量及投入待确认。
-- 取证建议 | 优先查运行时能否在目标条件下固定实际算子。若能落实，再用同设备和计时协议核写回量变化。由 iterate 与用户决定是否采用。
+- **可复查资产** | 代码提交 `9f03e1b`，已验通的对称评测管线（`vc_pool2` 同帧率基线 + 无首帧泄漏 `occ_fvd` 协议）可直接复用于下一轮。
+- **触发的下一步分叉** | 命中 `research-plan.md` 预设的**读数分支 A**：编码端运动抹除已证实且纯解码捷径已排除，建议开启 `v2` 受控机制预训练（固定同一中等规模视频集与因果骨干，对比 8 帧管状掩码 vs 慢内容 + 单步因果帧间潜增量，并预留反方压测讨论过的冻结帧差锚定对照）。
 ```
 
-### execution-conclusion.json
+### `execution-conclusion.json`
 
 ```json
 {
   "schema_version": 2,
-  "version": "v1-edge-vision",
-  "status": "partial",
-  "status_reason": "baseline-timing 和 configuration-comparison 的获批配置比较已完成，另行批准的备选解析器检查失败。机制隔离对照待讨论。",
+  "version": "v1-causal-video-jepa",
+  "status": "completed",
+  "status_reason": "approve-48h-killer-probe 批准的 P0 验尺与两项生死探针全部按对称无泄漏条件完成，第三方转换权重辅助检查失败不影响主结论，按规停在首轮探针边界。",
   "sources": {
     "spec": "research-spec.md",
     "plan": "research-plan.md",
@@ -151,121 +136,151 @@
     "claims_json": "claims.json"
   },
   "review": {
-    "status": "partial",
-    "path": null,
-    "scope": ["configuration-comparison 的计时对照与 C1"],
+    "status": "completed",
+    "path": "executions/probe-batch-01/execution-result-review.md",
+    "scope": ["C1", "C2", "p0-interface-sanity"],
     "batches": [
       {
-        "id": "configuration-comparison",
-        "status": "partial",
-        "path": "executions/configuration-comparison/execution-result-review.md",
-        "scope": ["配置比较计时和 C1，未独立核 C2"]
+        "id": "probe-batch-01",
+        "status": "completed",
+        "path": "executions/probe-batch-01/execution-result-review.md",
+        "scope": ["核验 P0 尺子、C1 轨迹读出与 C2 流解码对照"]
       }
     ]
   },
-  "experiment_counts": {"registered": 3, "completed": 2, "failed": 1, "blocked": 0, "cancelled": 0, "not_started": 0, "in_progress": 0},
+  "experiment_counts": {
+    "registered": 4,
+    "completed": 3,
+    "failed": 1,
+    "blocked": 0,
+    "cancelled": 0,
+    "not_started": 0,
+    "in_progress": 0
+  },
   "prior_beliefs": [
     {
-      "question_id": "Q2",
-      "scope": "已有工作报告组合部署收益，本轮拟区分写回变化与实际算子选择两种解释",
+      "question_id": "Q1",
+      "scope": "需先分清去旁路 V-B 生成运动崩溃源于编码端管状掩码抹除位移（C1），还是仅源于确定性 L2 解码平均模糊（C2）",
       "source": "research-spec.md"
     }
   ],
   "observations": [
     {
       "id": "OBS-01",
-      "plan_task_id": "baseline-timing",
-      "experiment_id": "exp-baseline-timing",
+      "plan_task_id": "p0-interface-sanity",
+      "experiment_id": "exp-p0-interface-sanity",
       "run_ids": ["attempt-01"],
-      "metric": "端到端延迟",
-      "readings": {"trace_off": [12.5, 12.6, 12.7], "trace_on": [15.3, 15.4, 15.6]},
-      "unit": "ms",
-      "elapsed_minutes": 18,
-      "conditions": "目标设备、同一原模型、固定输入、单张请求、相同预热与同步计时边界",
-      "evidence_paths": ["experiments/exp-baseline-timing/runs/attempt-01/metrics.json"]
+      "metric": "遮挡运动子集点轨迹终点误差 EPE",
+      "readings": {"vc_native": 2.1, "vc_pool2": 2.4},
+      "unit": "px",
+      "elapsed_hours": 3.2,
+      "conditions": "128 段验证片段，16 帧 224x224，4.2M 读出头",
+      "evidence_paths": ["experiments/exp-p0-interface-sanity/runs/attempt-01/metrics.json"]
     },
     {
       "id": "OBS-02",
-      "plan_task_id": "configuration-comparison",
-      "experiment_id": "exp-configuration-comparison",
-      "run_ids": ["baseline-01", "combined-01"],
-      "metric": "端到端延迟",
-      "readings": {"baseline": 12.6, "combined": 10.8, "combined_minus_baseline": -1.8},
-      "unit": "ms",
-      "conditions": "同一目标设备、输入、批大小、预热及同步计时条件，正式计时关闭轨迹",
-      "evidence_paths": ["experiments/exp-configuration-comparison/analysis/latency-comparison.json"]
+      "plan_task_id": "probe-motion-readout",
+      "experiment_id": "exp-probe-motion-readout",
+      "run_ids": ["attempt-01"],
+      "metric": "test_occ_split 点轨迹终点误差 EPE",
+      "readings": {"vc_native": 2.1, "vc_pool2": 2.4, "va_tube8": 9.8, "vb_no_skip": 9.4},
+      "unit": "px",
+      "elapsed_hours": 17.0,
+      "conditions": "500 段独立遮挡运动测试集，冻结主干，4.2M 读出头各自独立 3 档 lr 选优（val_split）",
+      "evidence_paths": ["experiments/exp-probe-motion-readout/runs/attempt-01/metrics.json"]
+    },
+    {
+      "id": "OBS-03",
+      "plan_task_id": "probe-flow-vs-l2-decode",
+      "experiment_id": "exp-probe-flow-vs-l2-decode",
+      "run_ids": ["attempt-01"],
+      "metric": "第 8 帧后遮挡重现区 occ_fvd",
+      "readings": {"l2_det_head": 310, "cond_flow_head": 195, "vb_with_shallow_skip_ref": 68},
+      "unit": "FVD",
+      "elapsed_hours": 21.0,
+      "conditions": "固定去旁路 V-B 高层特征，解码头参数对齐（18.5M vs 18.7M），零首帧真实像素输入",
+      "evidence_paths": ["experiments/exp-probe-flow-vs-l2-decode/runs/attempt-01/metrics.json"]
     }
   ],
   "measurement_quality": [
     {
-      "experiment_id": "exp-baseline-timing",
+      "experiment_id": "exp-p0-interface-sanity",
       "data_validity": "valid",
-      "scope": "轨迹采集对测量的影响，以及准备任务的实测成本",
+      "scope": "强基线读出与时间帧率池化对齐验尺",
       "observation_ids": ["OBS-01"]
     },
     {
-      "experiment_id": "exp-configuration-comparison",
+      "experiment_id": "exp-probe-motion-readout",
       "data_validity": "valid",
-      "scope": "四组配置在所测设置下的计时。实际算子和写回量同时变化，机制仍未隔离",
+      "scope": "同帧率冻结高层特征的运动轨迹可读性比较",
       "observation_ids": ["OBS-02"],
-      "source": "executions/configuration-comparison/execution-result-review.md"
+      "source": "executions/probe-batch-01/execution-result-review.md"
     },
     {
-      "experiment_id": "exp-trace-reader-smoke",
+      "experiment_id": "exp-probe-flow-vs-l2-decode",
+      "data_validity": "valid",
+      "scope": "无浅层旁路与无首帧泄漏条件下的确定性 vs 条件流匹配解码对比",
+      "observation_ids": ["OBS-03"],
+      "source": "executions/probe-batch-01/execution-result-review.md"
+    },
+    {
+      "experiment_id": "exp-ckpt-align-check",
       "data_validity": "unassessed",
-      "scope": "备用解析器失败，仅有诊断日志",
-      "evidence_paths": ["experiments/exp-trace-reader-smoke/runs/attempt-01/run.log"]
+      "scope": "社区 fp16 转换权重键名不兼容提前退出，主探针全部采用官方原版 fp32 权重",
+      "evidence_paths": ["experiments/exp-ckpt-align-check/runs/attempt-01/run.log"]
     }
   ],
   "evidence_updates": [
     {
       "claim_id": "C1",
-      "evidence_assessment": "insufficient_evidence",
-      "source": "docs/research/v1-edge-vision/executions/configuration-comparison/execution-result-review.md",
-      "review_ref": "executions/configuration-comparison/execution-result-review.md",
+      "evidence_assessment": "supported",
+      "source": "docs/research/v1-causal-video-jepa/executions/probe-batch-01/execution-result-review.md",
+      "review_ref": "executions/probe-batch-01/execution-result-review.md",
       "observation_ids": ["OBS-02"],
-      "inference_limits": ["观察支持所测条件的配置收益。C1 仍需固定实际算子实现、只改变写回量的对照。"]
+      "inference_limits": ["证实所测 8 帧管状掩码检查点显著丢失帧间轨迹；新因果增量机制的有效性需在同数据同算力预训练中直接确认。"]
     },
     {
       "claim_id": "C2",
-      "evidence_assessment": "pending",
-      "source": null,
-      "observation_ids": [],
-      "inference_limits": ["尚未开展 C2 的独立核查。待核是否有满足写回量相近且实际算子不同的对照。"]
+      "evidence_assessment": "contradicted",
+      "source": "docs/research/v1-causal-video-jepa/executions/probe-batch-01/execution-result-review.md",
+      "review_ref": "executions/probe-batch-01/execution-result-review.md",
+      "observation_ids": ["OBS-03"],
+      "inference_limits": ["排除了仅替换 16 步条件流匹配解码头即可在无旁路下恢复遮挡运动清晰度的捷径。"]
     }
   ],
   "deviations": [
     {
-      "experiment_id": "exp-trace-reader-smoke",
+      "experiment_id": "exp-ckpt-align-check",
       "attempt_id": "attempt-01",
-      "finding": "备选解析器提前退出，未生成完整分组统计",
-      "impact": "原工具的 baseline-timing 数据已有独立来源；该解析器仅在后续需要时再核兼容性。",
-      "evidence_path": "experiments/exp-trace-reader-smoke/runs/attempt-01/run.log"
-    },
-    {
-      "experiment_id": "exp-configuration-comparison",
-      "finding": "现有轨迹显示算子实现与写回量同时变化，机制隔离条件未落实",
-      "impact": "现有数据用于配置比较；固定算子的机制问题待补。",
-      "observation_ids": ["OBS-02"]
+      "finding": "社区 fp16 转换版 V-B 权重缺少 norm 层参数导致加载退出",
+      "impact": "改用官方原版 fp32 权重完成全部正式探针，科学可比性不受影响。",
+      "evidence_path": "experiments/exp-ckpt-align-check/runs/attempt-01/run.log"
     }
   ],
-  "unexpected_observations": [],
+  "unexpected_observations": [
+    {
+      "observation_id": "OBS-02",
+      "finding": "V-A 与去旁路 V-B 的轨迹误差高度集中在遮挡重现后的前 4 帧（峰值 14.2 px），匀速无遮挡段差距较小（4.1 px vs 1.9 px）",
+      "implication": "下一轮设计单步因果潜增量时，可重点观察非线性变速与遮挡边界帧的速度场预测损失"
+    }
+  ],
   "scale_risks": [],
   "handoff": {
     "next": "iterate",
     "remaining_tasks": [
-      {"claim_id": "C1", "needed": "固定实际算子实现、改变写回量的可比对照", "approval": "待确认设计和预算"},
-      {"claim_id": "C2", "needed": "核写回量相近且实际算子不同的条件与证据", "approval": "待确认是否另做取证"}
+      {
+        "claim_id": "P1",
+        "needed": "固定同一视频子集、因果主干与算力预算，受控预训练对比 8 帧管状掩码 vs 慢内容 + 单步因果帧间潜增量（含纯 EMA 与帧差锚定对照）",
+        "approval": "待 code-idea-iterate 与用户确认 v2 方案及预训练预算"
+      }
     ],
     "recommendations": [
       {
-        "action": "优先核目标条件下能否固定实际算子",
-        "basis": "OBS-02 仍同时包含实际算子与写回量变化",
-        "purpose": "判断能否用原计时协议取得可区分 C1 的对照"
+        "action": "开启 v2 受控机制预训练轮次，沿用 v1 验通的 vc_pool2 基线与遮挡重现前 4 帧专项切片指标",
+        "basis": "C1 supported 与 C2 contradicted 共同确认病灶在编码端时间掩码与点估计目标",
+        "purpose": "正面检验课题核心方法主张 P1"
       }
     ]
   }
 }
 ```
-
-交接前解析 JSON，并逐条回查观察、证据判断和待补证据的引用。核两份结论中的实际版本、读数、适用条件和未完成事项一致。
