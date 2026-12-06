@@ -96,13 +96,13 @@
 
 ## 1. 实验前要验证的核心未知
 
-课题总假设 `P1` 拟通过拆解“慢内容潜态 + 单步因果帧间潜增量”拔掉 `V-B` 的浅层像素残差拐杖。首轮先花 48 小时分清两件事：`V-B` 拔掉旁路后运动果冻化，究竟是因为 8 帧管状掩码真抹除了运动信息（`C1`），还是信息其实还在、仅仅被确定性 L2 解码头平均糊掉了（`C2`）。
+课题总假设 `P1` 拟通过拆解“慢内容潜态 + 单步因果帧间潜增量”移除 `V-B` 的浅层像素残差旁路。首轮先花 48 小时分清两件事：`V-B` 移除旁路后运动果冻化，究竟是因为 8 帧管状掩码真抹除了运动信息（`C1`），还是信息其实还在、仅仅被确定性 L2 解码头平均模糊了（`C2`）。
 
 ## 2. 实际执行与有效观察对比
 
 | 观察 ID / 任务 | 执行与测量质量 | 关键组别实测读数、条件与原始出处 |
 | --- | --- | --- |
-| `OBS-01` / `p0-interface-sanity` | 完成（3.2h），验尺有效 | 强基线 `V-C` 原生与 2× 池化组 `vc_pool2` 遮挡区轨迹 EPE 为 `2.1 / 2.4 px`，见 [P0 读数](experiments/exp-p0-interface-sanity/runs/attempt-01/metrics.json) |
+| `OBS-01` / `p0-interface-sanity` | 完成（3.2h），校准有效 | 强基线 `V-C` 原生与 2× 池化组 `vc_pool2` 遮挡区轨迹 EPE 为 `2.1 / 2.4 px`，见 [P0 读数](experiments/exp-p0-interface-sanity/runs/attempt-01/metrics.json) |
 | `OBS-02` / `probe-motion-readout` | 完成（17.0h），四组同帧率对称有效 | `test_occ_split` EPE：`vc_pool2` `2.4 px` vs `V-A` `9.8 px`、去旁路 `V-B` `9.4 px`，见 [轨迹探针读数](experiments/exp-probe-motion-readout/runs/attempt-01/metrics.json) |
 | `OBS-03` / `probe-flow-vs-l2-decode` | 完成（21.0h），无首帧泄漏对称有效 | 固定去旁路 `V-B` 高层特征，第 8 帧后 `occ_fvd`：L2 头 `310` vs 16 步条件流匹配头 `195`（带旁路参考 `68`），见 [解码探针读数](experiments/exp-probe-flow-vs-l2-decode/runs/attempt-01/metrics.json) |
 | `exp-ckpt-align-check`（辅助排查） | 失败（0.5h），不影响主链路 | 第三方转换版 `V-B-fp16` 因键名缺失退出，主探针统一采用官方原版 fp32 权重，失败日志留存于 [run.log](experiments/exp-ckpt-align-check/runs/attempt-01/run.log) |
@@ -127,7 +127,7 @@
   "schema_version": 2,
   "version": "v1-causal-video-jepa",
   "status": "completed",
-  "status_reason": "approve-48h-killer-probe 批准的 P0 验尺与两项生死探针全部按对称无泄漏条件完成，第三方转换权重辅助检查失败不影响主结论，按规停在首轮探针边界。",
+  "status_reason": "approve-48h-killer-probe 批准的 P0 校准与两项生死探针全部按对称无泄漏条件完成，第三方转换权重辅助检查失败不影响主结论，按规停在首轮探针边界。",
   "sources": {
     "spec": "research-spec.md",
     "plan": "research-plan.md",
@@ -144,7 +144,7 @@
         "id": "probe-batch-01",
         "status": "completed",
         "path": "executions/probe-batch-01/execution-result-review.md",
-        "scope": ["核验 P0 尺子、C1 轨迹读出与 C2 流解码对照"]
+        "scope": ["核验 P0 校准、C1 轨迹读出与 C2 流解码对照"]
       }
     ]
   },
@@ -206,7 +206,7 @@
     {
       "experiment_id": "exp-p0-interface-sanity",
       "data_validity": "valid",
-      "scope": "强基线读出与时间帧率池化对齐验尺",
+      "scope": "强基线读出与时间帧率池化对齐校准",
       "observation_ids": ["OBS-01"]
     },
     {

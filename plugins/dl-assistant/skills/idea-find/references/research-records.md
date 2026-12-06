@@ -14,14 +14,14 @@
 ├── research-proposal.md                   # 面向人阅读讨论的独立研究提案（重大改版前旧稿存 proposal-history/）
 ├── HANDOFF.md                             # 阶段四生成：给跨机器 Agent 或下游执行方的一页纸主入口
 ├── candidates/
-│   ├── candidate-1-<slug>.md              # 高赔率候选卡（含强基线/最近邻毒打与二次淬炼记录）
+│   ├── candidate-1-<slug>.md              # 高赔率候选卡（含强基线/最近邻对比与二次淬炼记录）
 │   └── reviews/
-│       └── <编号>-<主题>.md               # 按需保存：Senior AC 毒舌挑刺或最近邻正文核查原件
+│       └── <编号>-<主题>.md               # 按需保存：资深审稿人反方审视或最近邻正文核查原件
 ├── literature/
 │   ├── search/
 │   │   └── <批次>.json                    # 检索快照（直接沿用 literature-survey 通用检索记录格式）
 │   └── papers/
-│       └── <论文-slug>-note.md            # 最接近工作的正文解剖笔记（核方法公式、认怂拐杖与实验考场）
+│       └── <论文-slug>-note.md            # 最接近工作的正文解剖笔记（核方法公式、妥协设计与实验条件）
 └── specs/
     ├── <方向slug>-idea-spec-draft.md      # 研究说明草案（完整科学问题、总假设与新增边界）
     ├── <方向slug>-idea-plan-draft.md      # 首轮取证方案草案（生死探针、强基线对照、预算与停止规则）
@@ -48,7 +48,7 @@
 | 字段 | 记录内容 |
 | --- | --- |
 | `schema_version`、`topic`、`created` | 当前使用 `3`；记录研究主题与创建日期 |
-| `origin` | 整合原起点信息：`entry_mode`（`broad_direction` / `direction_framing` / `specific_mechanism`）、用户输入摘要、`core_friction`（抓到的真别扭感与最近邻认怂拐杖）、`root_pathology`（底层真病灶陈述）、已知资源与约束、复用的上游调研路径 |
+| `origin` | 整合原起点信息：`entry_mode`（`broad_direction` / `direction_framing` / `specific_mechanism`）、用户输入摘要、`core_friction`（抓到的核心张力与最近邻妥协设计）、`root_pathology`（底层真病灶陈述）、已知资源与约束、复用的上游调研路径 |
 | `candidates_summary` | 简明列出各候选 ID、核心机制一句话概括、当前裁决（`recommended` / `backup` / `rejected`）及淘汰或主推的关键理由 |
 | `current_problem`、`current_hypotheses` | 当前锁定的科学问题 `{id, statement}` 与核心假设数组 `[{id, role, statement}]`（可区分总机制假设与首轮探针操作假设） |
 | `status` | `exploring`（阶段一至二探索淬炼中）、`discussing_proposal`（阶段三讨论提案中）、`designing_probe`（阶段四设计探针与草案中）、`ready_for_handoff`（方案与预算已获用户确认）、`handed_off`（已交下游）、`paused`、`stopped` |
@@ -86,7 +86,7 @@
       "id": "candidate-1-causal-motion-delta",
       "mechanism": "拔掉浅层像素旁路，同编码器拆出慢内容潜态 z_slow 与低维因果帧间转移增量 Δz_t，配合潜空间条件速度场匹配",
       "verdict": "recommended",
-      "reason": "正面劈开 V-B 的像素残差拐杖，顺应规模化扩展，且可用 48 小时冻结探针快速验明真凶"
+      "reason": "正面移除 V-B 的浅层像素残差旁路，顺应规模化扩展，且可用 48 小时冻结探针快速核验根因"
     },
     {
       "id": "candidate-2-keyframe-skeleton-lead",
@@ -98,7 +98,7 @@
       "id": "candidate-3-gated-shallow-skip",
       "mechanism": "对 V-B 的浅层残差分支做门控通道压缩",
       "verdict": "rejected",
-      "reason": "命中红牌二（叠模块打胶水补丁），世界模型预测未来时仍需同时生成浅层细节，无实质原理突破"
+      "reason": "命中警示二（叠加模块拼凑修补），世界模型预测未来时仍需同时生成浅层细节，无实质原理突破"
     }
   ],
   "current_problem": {
@@ -125,7 +125,7 @@
       "type": "direction_approval",
       "actor": "user",
       "summary": "批准 research-proposal.md v1.0，锁定无像素旁路的因果帧间潜增量主线",
-      "selection_rationale": "相比在 V-B 旁路上做压缩修补，直接瞄准管状掩码抹平帧间位移这一真凶动刀，上限可支撑真正的纯潜空间流式世界模型，且失败可在 48 小时内证伪。",
+      "selection_rationale": "相比在 V-B 旁路上做压缩修补，直接针对管状掩码抹平帧间位移这一根因算子改造，上限可支撑真正的纯潜空间流式世界模型，且失败可在 48 小时内证伪。",
       "basis": [
         "research-proposal.md (v1.0)",
         "candidates/candidate-1-causal-motion-delta.md",

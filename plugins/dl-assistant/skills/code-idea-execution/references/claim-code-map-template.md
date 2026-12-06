@@ -37,7 +37,7 @@
 
 ## 4. 开跑顺序、预算与用户审阅记录
 
-- **执行顺序与硬闸门** | {先跑 P0 验尺，通过后再启动哪些任务；何时触发硬停止}
+- **执行顺序与硬闸门** | {先跑 P0 校准，通过后再启动哪些任务；何时触发硬停止}
 - **用户审阅确认** | {审阅对应的 commit/diff、用户实际回复与获准启动范围}
 ````
 
@@ -84,6 +84,6 @@ eval/metrics_track.py ──► runs/*/metrics.json (EPE)  eval/metrics_fvd.py �
 
 ## 4. 开跑顺序、预算与用户审阅记录
 
-- **执行顺序与硬闸门** | 先用单卡跑 `p0-interface-sanity`（约 3.5h）；确认 `V-C` 尺子正常后，双卡并行启动 `probe-motion-readout`（卡 0，约 18h）与 `probe-flow-vs-l2-decode`（卡 1，约 21h），跑完即停交 `iterate`。
+- **执行顺序与硬闸门** | 先用单卡跑 `p0-interface-sanity`（约 3.5h）；确认 `V-C` 评测校准正常后，双卡并行启动 `probe-motion-readout`（卡 0，约 18h）与 `probe-flow-vs-l2-decode`（卡 1，约 21h），跑完即停交 `iterate`。
 - **用户审阅确认** | 已向用户展示 `4a91c20..9f03e1b` 关键 diff 与上述防泄漏核验，获准按 `9f03e1b` 正式启动 `probe-batch-01`。
 ```
