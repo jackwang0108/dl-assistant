@@ -67,9 +67,9 @@
 1. **严分「课题完整主张」与「首轮 1–3 天最小生死探针」。**
    - **完整方法主张**保留在 `research-proposal.md` 与 `specs/<slug>-idea-spec-draft.md` 中，守住课题高上限；
    - **首轮取证方案** `specs/<slug>-idea-plan-draft.md` 则优先安排**单位算力信息量最高、最快证伪最薄弱前提的生死探针（Killer Probe）或最小受控机制实验**，明确强基线对照、具体读数、止损阈值与通过后升档路径。绝不因为首轮先跑轻量探针，就把 `spec` 里的科学问题降格成“测一下现成模型好不好用”。
-2. **编写 `specs/` 三件套并按需独立核查。** 生成 `<slug>-idea-spec-draft.md`、`<slug>-idea-plan-draft.md` 和 `<slug>-claim-tree-draft.json`（初始 `evidence_assessment` 为 `pending`，`is_innovation` 为 `false`）。若对照设计存在多因素混杂或数据泄漏风险，可派只读子 Agent 按 [独立审视模板](templates/independent-review.md) 出具 `specs/reviews/<主题>.md`，主会话逐条修正设计后再交用户审阅。
+2. **编写 `specs/` 三件套并按需独立核查。** 生成 `<slug>-idea-spec-draft.md`、`<slug>-idea-plan-draft.md` 和 `<slug>-claim-tree-draft.json`（初始 `evidence_assessment` 为 `pending`，`is_innovation` 为 `false`）。`spec-draft` 与 `plan-draft` 严格按共享模板的**“上半块人类审阅区 + 下半块 Agent 执行细则区”**组织，沿用 `research-proposal.md` 的同一套通俗叫法。若对照设计存在多因素混杂或数据泄漏风险，可派只读子 Agent 按 [独立审视模板](templates/independent-review.md) 出具 `specs/reviews/<主题>.md`（强制分成「3–5 条核心漏洞」与「文末工程与审计细则清单」）。主会话吸收核查结果更新原稿时，**必须把核心改法翻译成通俗语言重融进人类审阅区，次要工程细则写入「Agent 执行与审计细则」区，不要把高度压缩的审稿缩写直接塞进主线段落**。
 3. **同步提案并生成 `HANDOFF.md`。** 将敲定的验证逻辑与阶段安排整节同步回 `research-proposal.md`（若做实质大改，先将旧已批稿备份至 `proposal-history/`），并在目录根生成一页纸跨机器主入口 `HANDOFF.md`。
-4. **向用户汇报并确认投入范围。** 清晰列出五件事：**① 课题核心洞见与本轮探针要验的关键前提；② 具体对照与排除了什么混淆解释；③ 什么结果算过关升档、什么结果当场止损换道；④ 硬件与时间预算依据；⑤ 待确认的草案路径（`spec`、`plan` 与 `HANDOFF.md`）**。用户可在一次回复中确认，获批范围、版本号与下一步写入 `spec.json`，随后交 [baseline-survey](../../baseline-survey/SKILL.md) 选型或交 [code-idea-execution](../../code-idea-execution/SKILL.md) 执行。
+4. **向用户汇报核查改动并确认投入范围。** 若本步做过独立查错（`specs/reviews/`），**先用大白话重点讲清那 3–5 个核心漏洞、用直观例子说清不改会导致什么误判、以及我们已经怎么堵上了**（其余次要工程细则一句话带过说明已收入执行细则区，严禁甩出充满 `R1–R12` 编号和英文 slug 的核查表）。随后清晰列出五件事：**① 课题核心洞见与本轮探针要验的关键前提；② 具体对照与排除了什么混淆解释；③ 什么结果算过关升档、什么结果当场止损换道；④ 硬件与时间预算依据；⑤ 待确认的草案路径（`spec`、`plan` 与 `HANDOFF.md`）**。用户可在一次回复中确认，获批范围、版本号与下一步写入 `spec.json`，随后交 [baseline-survey](../../baseline-survey/SKILL.md) 选型或交 [code-idea-execution](../../code-idea-execution/SKILL.md) 执行。
 
 ---
 

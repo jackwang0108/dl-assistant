@@ -39,6 +39,8 @@
 
 写入或更新 `spec.json` 和 `claim-tree-draft.json` 时，确保完整 JSON 可解析且键无重复。论文统一用稳定 arXiv ID / DOI / URL 标识并注明已核版本与阅读深度（正文具体章节 vs 仅摘要），符号与跨机器规范遵循 [dl-assistant 公共规则](../../dl-assistant/SKILL.md#所有技能共用的规则)。
 
+**所有 Markdown 产出的共同可读性底线**：不仅 `research-proposal.md` 要写给人看，其余给人查阅的 Markdown 文件（`candidates/`、`literature/papers/`、`candidates/reviews/`、`specs/` 草案与 `reviews/`、`HANDOFF.md`）也必须遵守四条底线——① 顶部先给 2–3 句通俗导读（说清这份文件解决什么、当前结论是什么）；② 所有内部编号（`Q1/H1/C1/R1`）和英文任务 slug 首次出现必带中文解释，且沿用 `research-proposal.md` 的同一套通俗叫法；③ 不要把大段论证塞进 5–7 列宽表，也不要把几百字压缩进同一条列表项；④ 独立查错报告区分「核心漏洞（最多 3–5 条详讲）」与「文末工程与审计细则清单」，`plan-draft` 按「人类审阅区 + Agent 执行与审计细则」上下拆层。
+
 ---
 
 ## 2. `spec.json` 决策日志字段规范
